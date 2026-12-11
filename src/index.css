@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #152336;
+    color: #25201b;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  /* Textura artesanal de papel cartão com borda recortada assimétrica */
+  .paper-card {
+    position: relative;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 252, 242, 0.58), transparent 55%),
+      repeating-linear-gradient(
+        115deg,
+        rgba(120, 96, 66, 0.026) 0px,
+        rgba(120, 96, 66, 0.026) 2px,
+        transparent 2px,
+        transparent 7px
+      ),
+      linear-gradient(165deg, #f4ebd8 0%, #eadbc0 100%);
+    border: 2px solid #fbf6eb;
+    border-radius: 6px 10px 7px 9px;
+    box-shadow:
+      0 10px 24px rgba(8, 14, 24, 0.48),
+      0 3px 6px rgba(8, 14, 24, 0.34);
+    color: #25201b;
+  }
+
+  /* Rebites "bailarina" de latão nos cantos do cartão */
+  .brass-pin {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 32% 30%, #fff2c2 0%, #e7c675 38%, #8c6623 100%);
+    box-shadow: 1px 2px 3px rgba(15, 20, 30, 0.45);
+    pointer-events: none;
+  }
+
+  /* Fita adesiva de papel kraft colada no topo do cartão de oração */
+  .paper-tape {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.6deg);
+    width: 78px;
+    height: 20px;
+    background: rgba(226, 204, 160, 0.88);
+    border-left: 2px dashed rgba(158, 134, 92, 0.42);
+    border-right: 2px dashed rgba(158, 134, 92, 0.42);
+    box-shadow: 0 2px 5px rgba(10, 15, 25, 0.25);
+    pointer-events: none;
+  }
+
+  .paper-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 2px solid #fbf6eb;
+    border-radius: 6px 8px 6px 9px;
+    background: linear-gradient(160deg, #f4ebd8, #eadbc0);
+    color: #25201b;
+    font-size: 0.8rem;
+    font-weight: 700;
+    box-shadow: 0 5px 14px rgba(8, 14, 24, 0.42);
+    transition:
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
+  }
+
+  .paper-chip:hover {
+    transform: translateY(-2px) rotate(-0.4deg);
+    box-shadow: 0 8px 18px rgba(8, 14, 24, 0.5);
+  }
+
+  .paper-chip:active {
+    transform: translateY(0);
+  }
+
+  .paper-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2325201b' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  .prayer-scroll::-webkit-scrollbar {
+    width: 5px;
+  }
+
+  .prayer-scroll::-webkit-scrollbar-thumb {
+    background: rgba(89, 79, 69, 0.32);
+    border-radius: 4px;
+  }
+}
+
+/* Suporte a Safe Area no Android e iOS (Capacitor) */
+.safe-top {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+}
