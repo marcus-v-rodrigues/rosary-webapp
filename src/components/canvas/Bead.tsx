@@ -17,6 +17,7 @@ import {
   createStarburstShape
 } from '../../lib/cutoutShapes';
 import { useRosaryStore } from '../../store/useRosaryStore';
+import { shouldSuppressBeadClick } from '../../utils/canvasGesture';
 
 gsap.registerPlugin(useGSAP);
 
@@ -370,6 +371,7 @@ export const Bead: React.FC<BeadProps> = memo(({ piece, visualState }) => {
 
   const handleClick = (e: ThreeEvent<MouseEvent>) => {
     e.stopPropagation();
+    if (e.delta > 6 || shouldSuppressBeadClick()) return;
     useRosaryStore.getState().goToPiece(piece.id);
   };
 

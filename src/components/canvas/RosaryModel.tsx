@@ -185,45 +185,47 @@ export const RosaryModel: React.FC = () => {
     <group name="rosary-world">
       <DioramaBackdrop />
 
-      {/* Cordão trançado de barbante artesanal */}
-      <group name="rosary-cords">
-        <mesh
-          geometry={cordGeometries.loopGeom}
-          material={factory.twineMaterial}
-          position={[0, 0, 0.28]}
-          castShadow
-          receiveShadow
-        />
-        <mesh
-          geometry={cordGeometries.pendantGeom}
-          material={factory.twineMaterial}
-          position={[0, 0, 0.28]}
-          castShadow
-          receiveShadow
-        />
-      </group>
+      <group name="rosary-assembly">
+        {/* Cordão trançado de barbante artesanal */}
+        <group name="rosary-cords">
+          <mesh
+            geometry={cordGeometries.loopGeom}
+            material={factory.twineMaterial}
+            position={[0, 0, 0.28]}
+            castShadow
+            receiveShadow
+          />
+          <mesh
+            geometry={cordGeometries.pendantGeom}
+            material={factory.twineMaterial}
+            position={[0, 0, 0.28]}
+            castShadow
+            receiveShadow
+          />
+        </group>
 
-      {/* Halo de papel recortado que acompanha a conta/etapa atual */}
-      <ActivePaperHalo activePiece={activePiece} />
+        {/* Halo de papel recortado que acompanha a conta/etapa atual */}
+        <ActivePaperHalo activePiece={activePiece} />
 
-      {/* Peças recortadas do Terço (Cruz, Entremeio, 6 Pai-Nossos, 53 Ave-Marias) */}
-      <group name="rosary-pieces">
-        {ROSARY_LAYOUT.pieces.map((piece) => {
-          let visualState: BeadVisualState = 'unprayed';
-          if (!isCompleted && piece.id === activePiece.id) {
-            visualState = 'active';
-          } else if (prayedSet.has(piece.id)) {
-            visualState = 'prayed';
-          }
+        {/* Peças recortadas do Terço (Cruz, Entremeio, 6 Pai-Nossos, 53 Ave-Marias) */}
+        <group name="rosary-pieces">
+          {ROSARY_LAYOUT.pieces.map((piece) => {
+            let visualState: BeadVisualState = 'unprayed';
+            if (!isCompleted && piece.id === activePiece.id) {
+              visualState = 'active';
+            } else if (prayedSet.has(piece.id)) {
+              visualState = 'prayed';
+            }
 
-          return (
-            <Bead
-              key={piece.id}
-              piece={piece}
-              visualState={visualState}
-            />
-          );
-        })}
+            return (
+              <Bead
+                key={piece.id}
+                piece={piece}
+                visualState={visualState}
+              />
+            );
+          })}
+        </group>
       </group>
     </group>
   );

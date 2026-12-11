@@ -77,8 +77,10 @@ npm run preview
 | **Saltar dentro da dezena** | Clique / Toque nas 10 mini-contas do cartão de oração | — |
 | **Alternar Câmera (Foco / Geral)** | Opção `Enquadramento` (`Foco` / `Terço Inteiro`) | `V` |
 | **Mostrar / Ocultar cartão** | Chip `Ocultar Oração` / `Mostrar Oração` | `H` |
-| **Zoom da câmera** | Roda do mouse (*scroll*) ou gesto de pinça (*pinch*) com 2 dedos | — |
-| **Paralaxe do diorama** | Mover cursor sobre o cenário | — |
+| **Arrastar câmera (Pan)** | Arrastar a tela com 1 ou 2 dedos (Mobile) ou com o mouse | — |
+| **Zoom da câmera** | Gesto de pinça (*pinch*) com 2 dedos ou roda do mouse (*scroll*) | — |
+| **Resetar posição da câmera** | Duplo toque (*double-tap*) ou duplo clique fora do terço | — |
+| **Paralaxe do diorama** | Mover cursor sobre o cenário (Desktop) | — |
 
 ---
 
