@@ -131,8 +131,12 @@ export function createMarianMShape(): THREE.Shape {
   return s;
 }
 
+/** Posição vertical local (`Y`) do cruzamento da Cruz Latina tradicional. */
+export const CROSS_CENTER_Y = 0.30;
+
 /**
- * Contorno da Cruz artesanal com extremidades levemente alargadas.
+ * Contorno da Cruz Latina tradicional artesanal com o cruzamento deslocado para cima
+ * (ponta superior do mesmo comprimento dos braços laterais e haste inferior mais longa).
  */
 export function createCrossShape(
   halfW: number,
@@ -140,9 +144,10 @@ export function createCrossShape(
   topLen: number,
   bottomLen: number,
   armLen: number,
-  flare = 0.02
+  flare = 0.02,
+  centerY = CROSS_CENTER_Y
 ): THREE.Shape {
-  const cy = 0.22;
+  const cy = centerY;
   const s = new THREE.Shape();
   s.moveTo(-(halfW + flare), cy + topLen);
   s.lineTo(halfW + flare, cy + topLen);

@@ -1,14 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import {
-  MYSTERIES,
-  MYSTERY_ORDER,
-  type MysteryKey,
-  type PieceKind
-} from '../../data/rosaryData';
+import { MYSTERIES, type PieceKind } from '../../data/rosaryData';
 import { useRosaryStore } from '../../store/useRosaryStore';
 import { HoverTooltip } from './HoverTooltip';
+import { OptionsMenu } from './OptionsMenu';
 
 gsap.registerPlugin(useGSAP);
 
@@ -37,19 +33,14 @@ export const RosaryOverlay: React.FC = () => {
   const currentMystery = useRosaryStore((s) => s.currentMystery);
   const isCompleted = useRosaryStore((s) => s.isCompleted);
   const steps = useRosaryStore((s) => s.steps);
-  const cameraMode = useRosaryStore((s) => s.cameraMode);
-  const stopMotion = useRosaryStore((s) => s.stopMotion);
-  const soundEnabled = useRosaryStore((s) => s.soundEnabled);
   const isCardCollapsed = useRosaryStore((s) => s.isCardCollapsed);
 
   const nextBead = useRosaryStore((s) => s.nextBead);
   const prevBead = useRosaryStore((s) => s.prevBead);
-  const selectMystery = useRosaryStore((s) => s.selectMystery);
   const resetRosary = useRosaryStore((s) => s.resetRosary);
   const goToBead = useRosaryStore((s) => s.goToBead);
   const toggleCameraMode = useRosaryStore((s) => s.toggleCameraMode);
   const toggleStopMotion = useRosaryStore((s) => s.toggleStopMotion);
-  const toggleSound = useRosaryStore((s) => s.toggleSound);
   const toggleCard = useRosaryStore((s) => s.toggleCard);
 
   const step = steps[currentBeadIndex] ?? steps[0];
@@ -150,52 +141,29 @@ export const RosaryOverlay: React.FC = () => {
     >
       <HoverTooltip />
 
-      {/* Barra Superior: Cartão de Título/Mistério + Chips de Controle */}
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-2.5">
-        {/* Cabeçalho Superior Esquerdo: Título, Seletor de Mistérios e Progresso */}
-        <header className="pointer-events-auto w-full md:w-auto">
-          <div className="paper-card px-4 py-3 md:px-[18px] md:py-[14px] md:min-w-[280px] -rotate-[0.5deg]">
-            <div className="brass-pin top-2 left-2" aria-hidden="true" />
-            <div className="brass-pin top-2 right-2" aria-hidden="true" />
+      {/* Barra Superior Compacta: Cartão de Título/Progresso + Botões de Oração e Opções */}
+      <div className="flex items-start justify-between gap-2">
+        {/* Cabeçalho Superior Esquerdo: Título, Mistério Ativo e Progresso */}
+        <header className="pointer-events-auto min-w-0 flex-1 sm:flex-initial">
+          <div className="paper-card px-3 py-2 sm:px-4 sm:py-2.5 sm:min-w-[238px] max-w-[240px] sm:max-w-none -rotate-[0.5deg]">
+            <div className="brass-pin top-1.5 left-1.5" aria-hidden="true" />
+            <div className="brass-pin top-1.5 right-1.5" aria-hidden="true" />
 
-            <div className="flex items-baseline justify-between gap-3 px-1.5 mb-2">
-              <div>
-                <h1 className="font-serif text-2xl md:text-[1.6rem] font-bold leading-none text-navy-deep">
-                  Santo Terço
-                </h1>
-                <p className="text-[0.7rem] font-bold text-ink-soft mt-0.5">
-                  {mysteryInfo.days}
-                </p>
-              </div>
+            <div className="flex items-baseline justify-between gap-2 px-1">
+              <h1 className="font-serif text-lg sm:text-2xl font-bold leading-none text-navy-deep truncate">
+                Santo Terço
+              </h1>
               <span
                 ref={progressPillRef}
-                className="text-xs font-extrabold text-paper-cream bg-navy-mid px-2.5 py-0.5 rounded-full shadow-sm"
+                className="shrink-0 text-[0.68rem] sm:text-xs font-extrabold text-paper-cream bg-navy-mid px-2 py-0.5 rounded-full shadow-sm"
               >
                 {isCompleted ? 'Concluído ✓' : `${currentBeadIndex + 1} / ${steps.length}`}
               </span>
             </div>
 
-            <div className="mb-2.5">
-              <label htmlFor="mystery-select" className="sr-only">
-                Mistérios do Terço
-              </label>
-              <select
-                id="mystery-select"
-                value={currentMystery}
-                onChange={(e) => selectMystery(e.target.value as MysteryKey)}
-                title="Escolher conjunto de Mistérios"
-                className="paper-select w-full appearance-none bg-[#fffaf0]/80 hover:bg-[#fffbf2] focus:bg-[#fffbf2] focus:outline-none border-[1.5px] border-ink-soft/35 focus:border-ochre-deep rounded-[5px] py-1.5 pl-2.5 pr-7 text-[0.83rem] font-bold text-ink cursor-pointer transition-colors"
-              >
-                {MYSTERY_ORDER.map((key) => {
-                  const m = MYSTERIES[key];
-                  return (
-                    <option key={key} value={key}>
-                      {m.name} ({m.shortDays})
-                    </option>
-                  );
-                })}
-              </select>
-            </div>
+            <p className="px-1 mt-0.5 mb-1.5 text-[0.68rem] sm:text-[0.72rem] font-bold text-ink-soft truncate">
+              {mysteryInfo.name}
+            </p>
 
             <div
               className="h-1.5 w-full bg-navy-mid/15 rounded-full overflow-hidden"
@@ -209,60 +177,21 @@ export const RosaryOverlay: React.FC = () => {
           </div>
         </header>
 
-        {/* Controles Superiores Direitos (responsivos tanto no Desktop quanto no Mobile Capacitor) */}
-        <aside className="pointer-events-auto flex flex-wrap items-center justify-end gap-1.5 md:gap-2">
-          <button
-            type="button"
-            onClick={toggleCameraMode}
-            className="paper-chip cursor-pointer"
-            title="Alternar entre Foco na etapa e Visão Geral (Tecla V)"
-          >
-            <span
-              className={`w-2 h-2 rounded-full transition-colors ${
-                cameraMode === 'focus'
-                  ? 'bg-terracotta ring-2 ring-terracotta/25'
-                  : 'bg-ink-soft/35'
-              }`}
-            />
-            <span>{cameraMode === 'focus' ? 'Foco' : 'Terço Inteiro'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleStopMotion}
-            className="paper-chip cursor-pointer"
-            title="Alternar cadência Stop-Motion artesanal (Tecla M)"
-          >
-            <span
-              className={`w-2 h-2 rounded-full transition-colors ${
-                stopMotion ? 'bg-terracotta ring-2 ring-terracotta/25' : 'bg-ink-soft/35'
-              }`}
-            />
-            <span>{stopMotion ? 'Stop-Motion' : 'Fluido'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleSound}
-            className="paper-chip cursor-pointer"
-            title="Ativar ou desativar som suave de papel"
-          >
-            <span
-              className={`w-2 h-2 rounded-full transition-colors ${
-                soundEnabled ? 'bg-terracotta ring-2 ring-terracotta/25' : 'bg-ink-soft/35'
-              }`}
-            />
-            <span>{soundEnabled ? 'Som: On' : 'Som: Off'}</span>
-          </button>
-
+        {/* Controles Superiores Direitos: Visibilidade da Oração + Menu de Opções */}
+        <aside className="pointer-events-auto shrink-0 flex items-center justify-end gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={toggleCard}
-            className="paper-chip cursor-pointer"
+            className="paper-chip cursor-pointer px-2.5 py-1.5 sm:px-3 sm:py-[7px]"
             title="Mostrar ou recolher painel da oração (Tecla H)"
           >
-            <span>{isCardCollapsed ? 'Mostrar Oração' : 'Ocultar Oração'}</span>
+            <span className="hidden sm:inline">
+              {isCardCollapsed ? 'Mostrar Oração' : 'Ocultar Oração'}
+            </span>
+            <span className="sm:hidden">{isCardCollapsed ? 'Oração' : 'Ocultar'}</span>
           </button>
+
+          <OptionsMenu />
         </aside>
       </div>
 

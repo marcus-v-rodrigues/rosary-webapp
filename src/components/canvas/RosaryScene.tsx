@@ -5,6 +5,7 @@ import { Environment, Lightformer } from '@react-three/drei';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ROSARY_LAYOUT } from '../../data/rosaryData';
+import { CROSS_CENTER_Y } from '../../lib/cutoutShapes';
 import { useRosaryStore } from '../../store/useRosaryStore';
 import { RosaryModel } from './RosaryModel';
 
@@ -125,7 +126,7 @@ const CameraAndLightRig: React.FC = () => {
     () => {
       const isDesktop = size.width > 768;
       const aspect = size.width / Math.max(1, size.height);
-      const yCrossOffset = activePiece.kind === 'cross' ? 0.22 : 0;
+      const yCrossOffset = activePiece.kind === 'cross' ? CROSS_CENTER_Y : 0;
 
       // Holofote quente acompanha sempre a peça ativa
       gsap.to(rig.current, {

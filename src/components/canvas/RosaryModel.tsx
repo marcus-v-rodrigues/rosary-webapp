@@ -6,6 +6,7 @@ import { useGSAP } from '@gsap/react';
 import { ROSARY_LAYOUT, type BeadVisualState, type RosaryPieceSpec } from '../../data/rosaryData';
 import { getPaperMaterialFactory } from '../../lib/paperTextures';
 import {
+  CROSS_CENTER_Y,
   createExtrudedPaperGeometry,
   createScallopedShape,
   createStarburstShape
@@ -68,7 +69,7 @@ const ActivePaperHalo: React.FC<ActivePaperHaloProps> = ({ activePiece, stopMoti
     };
   }, [outerGeom, innerGeom]);
 
-  const initialYOff = activePiece.kind === 'cross' ? 0.22 : 0;
+  const initialYOff = activePiece.kind === 'cross' ? CROSS_CENTER_Y : 0;
   const proxy = useRef({
     x: activePiece.x,
     y: activePiece.y + initialYOff,
@@ -78,7 +79,7 @@ const ActivePaperHalo: React.FC<ActivePaperHaloProps> = ({ activePiece, stopMoti
 
   useGSAP(
     () => {
-      const yOffset = activePiece.kind === 'cross' ? 0.22 : 0;
+      const yOffset = activePiece.kind === 'cross' ? CROSS_CENTER_Y : 0;
       let desiredScale = 1.0;
       if (activePiece.kind === 'small') desiredScale = 0.74;
       else if (activePiece.kind === 'large') desiredScale = 0.98;

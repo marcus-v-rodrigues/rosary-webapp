@@ -486,8 +486,8 @@ export function buildRosaryLayout(): RosaryLayoutData {
     angle: 0,
     baseZ: 0.42,
     liftZ: 0.76,
-    focusZoom: 5.2,
-    focusOffsetY: 0.16,
+    focusZoom: 5.3,
+    focusOffsetY: 0.04,
     seed: 11
   });
 
@@ -635,7 +635,7 @@ export function buildRosaryLayout(): RosaryLayoutData {
   });
 
   const pendantCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, -5.54, 0),
+    new THREE.Vector3(0, -5.52, 0),
     new THREE.Vector3(0.02, -4.15, 0),
     new THREE.Vector3(-0.02, -2.88, 0),
     new THREE.Vector3(0, -1.93, 0)

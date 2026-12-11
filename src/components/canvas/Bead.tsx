@@ -7,6 +7,7 @@ import { useGSAP } from '@gsap/react';
 import type { BeadVisualState, RosaryPieceSpec } from '../../data/rosaryData';
 import { getPaperMaterialFactory } from '../../lib/paperTextures';
 import {
+  CROSS_CENTER_Y,
   createBrassBradGeometry,
   createCrossShape,
   createExtrudedPaperGeometry,
@@ -160,7 +161,7 @@ export const Bead: React.FC<BeadProps> = memo(({ piece, visualState, stopMotion 
       };
     }
 
-    // Cruz em 5 camadas coladas + placa INRI + 2 rebites de latão
+    // Cruz Latina tradicional em camadas coladas + placa INRI + rebite central de latão
     return {
       kind: 'cross' as const,
       disposable,
@@ -169,21 +170,20 @@ export const Bead: React.FC<BeadProps> = memo(({ piece, visualState, stopMotion 
       ),
       outerCross: track(
         createExtrudedPaperGeometry(
-          createCrossShape(0.22, 0.22, 0.94, 0.96, 0.68, 0.025),
+          createCrossShape(0.185, 0.185, 0.72, 1.34, 0.72, 0.022, CROSS_CENTER_Y),
           0.058,
           0.005
         )
       ),
       innerCross: track(
         createExtrudedPaperGeometry(
-          createCrossShape(0.095, 0.095, 0.80, 0.82, 0.56, 0.012),
+          createCrossShape(0.082, 0.082, 0.60, 1.22, 0.60, 0.012, CROSS_CENTER_Y),
           0.032,
           0.0035
         )
       ),
-      inri: track(new THREE.BoxGeometry(0.32, 0.145, 0.028)),
-      centerBrad: track(createBrassBradGeometry(0.075)),
-      topBrad: track(createBrassBradGeometry(0.054))
+      inri: track(new THREE.BoxGeometry(0.29, 0.125, 0.028)),
+      centerBrad: track(createBrassBradGeometry(0.072))
     };
   }, [piece.kind, piece.seed]);
 
@@ -541,7 +541,7 @@ export const Bead: React.FC<BeadProps> = memo(({ piece, visualState, stopMotion 
           <mesh
             geometry={geometries.glow}
             material={materials.glow}
-            position={[0, 0.22, -0.01]}
+            position={[0, CROSS_CENTER_Y, -0.01]}
             castShadow
             receiveShadow
           />
@@ -567,7 +567,7 @@ export const Bead: React.FC<BeadProps> = memo(({ piece, visualState, stopMotion 
           <mesh
             geometry={geometries.inri}
             material={factory.inriBoxMaterials}
-            position={[0.01, 0.62, 0.105]}
+            position={[0.01, 0.70, 0.105]}
             rotation={[0, 0, -0.045]}
             castShadow
             receiveShadow
@@ -575,13 +575,7 @@ export const Bead: React.FC<BeadProps> = memo(({ piece, visualState, stopMotion 
           <mesh
             geometry={geometries.centerBrad}
             material={factory.brassMaterial}
-            position={[0, 0.22, 0.096]}
-            castShadow
-          />
-          <mesh
-            geometry={geometries.topBrad}
-            material={factory.brassMaterial}
-            position={[0, 0.84, 0.062]}
+            position={[0, CROSS_CENTER_Y, 0.096]}
             castShadow
           />
         </>
