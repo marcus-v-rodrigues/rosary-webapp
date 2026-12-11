@@ -19,14 +19,13 @@ gsap.registerPlugin(useGSAP);
 
 interface ActivePaperHaloProps {
   activePiece: RosaryPieceSpec;
-  stopMotion: boolean;
 }
 
 /**
  * Halo de resplendor em dupla camada de papel recortado que desliza e desabrocha
- * atrás da peça ativa com GSAP, girando em sentidos opostos na cadência Stop-Motion.
+ * atrás da peça ativa com GSAP, girando suavemente em sentidos opostos.
  */
-const ActivePaperHalo: React.FC<ActivePaperHaloProps> = ({ activePiece, stopMotion }) => {
+const ActivePaperHalo: React.FC<ActivePaperHaloProps> = ({ activePiece }) => {
   const groupRef = useRef<THREE.Group>(null);
   const outerStarRef = useRef<THREE.Mesh>(null);
   const innerStarRef = useRef<THREE.Mesh>(null);
@@ -112,8 +111,7 @@ const ActivePaperHalo: React.FC<ActivePaperHaloProps> = ({ activePiece, stopMoti
     const g = groupRef.current;
     if (!g) return;
 
-    const raw = clock.getElapsedTime();
-    const animTime = stopMotion ? Math.floor(raw * 11) / 11 : raw;
+    const animTime = clock.getElapsedTime();
     const breathe = 1 + Math.sin(animTime * 2.8) * 0.05;
 
     g.position.set(proxy.current.x, proxy.current.y, proxy.current.z);
@@ -153,7 +151,6 @@ export const RosaryModel: React.FC = () => {
   const currentBeadIndex = useRosaryStore((s) => s.currentBeadIndex);
   const isCompleted = useRosaryStore((s) => s.isCompleted);
   const steps = useRosaryStore((s) => s.steps);
-  const stopMotion = useRosaryStore((s) => s.stopMotion);
 
   const factory = useMemo(() => getPaperMaterialFactory(), []);
 
@@ -186,7 +183,7 @@ export const RosaryModel: React.FC = () => {
 
   return (
     <group name="rosary-world">
-      <DioramaBackdrop stopMotion={stopMotion} />
+      <DioramaBackdrop />
 
       {/* Cordão trançado de barbante artesanal */}
       <group name="rosary-cords">
@@ -207,7 +204,7 @@ export const RosaryModel: React.FC = () => {
       </group>
 
       {/* Halo de papel recortado que acompanha a conta/etapa atual */}
-      <ActivePaperHalo activePiece={activePiece} stopMotion={stopMotion} />
+      <ActivePaperHalo activePiece={activePiece} />
 
       {/* Peças recortadas do Terço (Cruz, Entremeio, 6 Pai-Nossos, 53 Ave-Marias) */}
       <group name="rosary-pieces">
@@ -224,7 +221,6 @@ export const RosaryModel: React.FC = () => {
               key={piece.id}
               piece={piece}
               visualState={visualState}
-              stopMotion={stopMotion}
             />
           );
         })}

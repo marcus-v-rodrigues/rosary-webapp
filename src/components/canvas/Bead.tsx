@@ -28,8 +28,6 @@ export interface BeadProps {
   piece: RosaryPieceSpec;
   /** Estado litúrgico atual da peça (`'unprayed'`, `'active'` ou `'prayed'`). */
   visualState: BeadVisualState;
-  /** Quando `true`, quantiza a animação de flutuação em `~11 fps` (estilo Stop-Motion). */
-  stopMotion: boolean;
 }
 
 const CENTERPIECE_PIN_COORDS: ReadonlyArray<[number, number, number]> = [
@@ -45,7 +43,7 @@ const CENTERPIECE_PIN_COORDS: ReadonlyArray<[number, number, number]> = [
  * Reage aos estados `unprayed`, `active` e `prayed` alterando textura/cor de papel,
  * brilho emissivo quente, selo de estrela recortada e elevação dramática em Z via GSAP.
  */
-export const Bead: React.FC<BeadProps> = memo(({ piece, visualState, stopMotion }) => {
+export const Bead: React.FC<BeadProps> = memo(({ piece, visualState }) => {
   const groupRef = useRef<THREE.Group>(null);
   const starRef = useRef<THREE.Mesh>(null);
   const [hovered, setHovered] = useState(false);
@@ -338,13 +336,12 @@ export const Bead: React.FC<BeadProps> = memo(({ piece, visualState, stopMotion 
     { dependencies: [visualState, hovered, piece.baseZ, piece.liftZ, piece.kind] }
   );
 
-  // Micro-oscilação artesanal estilo teatro de papel (quantizada em ~11 fps no modo Stop-Motion)
+  // Micro-oscilação fluida estilo teatro de papel
   useFrame(({ clock }) => {
     const g = groupRef.current;
     if (!g) return;
 
-    const rawElapsed = clock.getElapsedTime();
-    const animTime = stopMotion ? Math.floor(rawElapsed * 11) / 11 : rawElapsed;
+    const animTime = clock.getElapsedTime();
     const mix = animProxy.current.activeMix;
 
     const floatBob = mix > 0.01 ? Math.sin(animTime * 2.6) * 0.045 * mix : 0;

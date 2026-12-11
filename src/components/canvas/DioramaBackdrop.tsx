@@ -12,10 +12,6 @@ import {
   createStarburstShape
 } from '../../lib/cutoutShapes';
 
-interface DioramaBackdropProps {
-  stopMotion: boolean;
-}
-
 const STAR_SPECS: ReadonlyArray<[number, number, number, number]> = [
   [-7.4, 5.8, 0.18, 0.11],
   [-5.3, 6.5, 0.13, 0.10],
@@ -35,7 +31,7 @@ const LEAF_ANGLES = [-0.55, -0.15, 0.28, 0.68];
  * Cenário Diorama em camadas de papel recortado (céu noturno fibroso, colinas,
  * lua amarela hachurada a lápis de cor, estrelinhas, pinheiros e moldura de folhagens).
  */
-export const DioramaBackdrop: React.FC<DioramaBackdropProps> = memo(({ stopMotion }) => {
+export const DioramaBackdrop: React.FC = memo(() => {
   const moonRef = useRef<THREE.Mesh>(null);
   const starRefs = useRef<Array<THREE.Mesh | null>>([]);
 
@@ -48,7 +44,7 @@ export const DioramaBackdrop: React.FC<DioramaBackdropProps> = memo(({ stopMotio
       return g;
     };
 
-    const bgMat = factory.getBackdropMaterial('#1b2e47', 4.2, 3.0);
+    const bgMat = factory.getBackdropMaterial('#1b2e47', 8.8, 9.0);
     const hillBackMats = factory.getCutoutMaterials('#213954', { seed: 601, repeat: 0.16 });
     const hillFrontMats = factory.getCutoutMaterials('#475f48', { seed: 602, repeat: 0.18 });
     const moonMats = factory.getCutoutMaterials('#f0c857', {
@@ -66,13 +62,13 @@ export const DioramaBackdrop: React.FC<DioramaBackdropProps> = memo(({ stopMotio
     const darkBushMats = factory.getCutoutMaterials('#31493c', { seed: 633, repeat: 0.22 });
     const oliveMats = factory.getCutoutMaterials('#6a825c', { seed: 720, repeat: 0.3 });
 
-    const bgGeom = track(new THREE.PlaneGeometry(38, 28));
+    const bgGeom = track(new THREE.PlaneGeometry(80, 84));
     const hillBackGeom = track(
-      createExtrudedPaperGeometry(createRollingHillShape(-19, 19, -12, -5.2, 601), 0.04, 0.004)
+      createExtrudedPaperGeometry(createRollingHillShape(-40, 40, -48, -5.2, 601), 0.04, 0.004)
     );
     const hillFrontGeom = track(
       createExtrudedPaperGeometry(
-        createRollingHillShape(-19, 19, -13, -7.8, 602, 0.65),
+        createRollingHillShape(-40, 40, -48, -7.8, 602, 0.65),
         0.045,
         0.005
       )
@@ -110,8 +106,8 @@ export const DioramaBackdrop: React.FC<DioramaBackdropProps> = memo(({ stopMotio
       { x: -6.4, y: -8.4, rx: 2.6, ry: 1.5, z: 0.20, mats: bushNearMats, seed: 712 },
       { x: 9.8, y: -7.4, rx: 3.2, ry: 2.0, z: 0.24, mats: darkBushMats, seed: 713 },
       { x: 6.6, y: -8.4, rx: 2.5, ry: 1.5, z: 0.20, mats: bushNearMats, seed: 714 },
-      { x: -10.2, y: 7.4, rx: 3.5, ry: 2.2, z: 0.22, mats: bushNearMats, seed: 715 },
-      { x: 10.4, y: 7.6, rx: 3.4, ry: 2.1, z: 0.22, mats: darkBushMats, seed: 716 }
+      { x: -11.6, y: 11.2, rx: 4.8, ry: 5.8, z: 0.22, mats: bushNearMats, seed: 715 },
+      { x: 11.8, y: 11.4, rx: 4.8, ry: 5.8, z: 0.22, mats: darkBushMats, seed: 716 }
     ].map((cfg) => ({
       ...cfg,
       geom: track(
@@ -158,8 +154,7 @@ export const DioramaBackdrop: React.FC<DioramaBackdropProps> = memo(({ stopMotio
   }, [assets]);
 
   useFrame(({ clock }) => {
-    const raw = clock.getElapsedTime();
-    const animTime = stopMotion ? Math.floor(raw * 11) / 11 : raw;
+    const animTime = clock.getElapsedTime();
 
     if (moonRef.current) {
       moonRef.current.rotation.z = Math.sin(animTime * 0.4) * 0.03;
@@ -174,7 +169,7 @@ export const DioramaBackdrop: React.FC<DioramaBackdropProps> = memo(({ stopMotio
 
   return (
     <group name="diorama-backdrop">
-      <mesh geometry={assets.bgGeom} material={assets.bgMat} position={[0, -0.4, 0]} receiveShadow />
+      <mesh geometry={assets.bgGeom} material={assets.bgMat} position={[0, -6, 0]} receiveShadow />
 
       <mesh
         geometry={assets.hillBackGeom}

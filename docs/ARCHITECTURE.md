@@ -168,9 +168,9 @@ Ao clicar diretamente no Entremeio em 3D (`goToPiece('centerpiece')`), a store v
 - **Consequência**: Reflexos metálicos autênticos nos rebites de latão com **100% de confiabilidade offline**.
 
 ### ADR-03: Proxy Numérico Intermediário entre `useGSAP` e `useFrame`
-- **Contexto**: Cada conta ativa precisa simultaneamente de (a) transições elásticas disparadas por eventos (`back.out` ao ativar/desativar via GSAP) e (b) oscilação contínua de flutuação quantizada em `11 fps` para o modo *Stop-Motion* dentro do loop `useFrame`. Mutar `group.position.z` diretamente nos dois lugares causaria disputa entre o ticker do GSAP e o loop do R3F.
-- **Decisão**: O `useGSAP` interpola exclusivamente um objeto mutável `animProxy.current` (`{ z, scale, activeMix, starScale }`), enquanto o `useFrame` lê esse proxy e soma o deslocamento senoidal quantizado para escrever no `THREE.Group`.
-- **Consequência**: Transições GSAP perfeitamente suaves combinadas com micro-animações *Stop-Motion* livres de *jitter* ou conflito de estado.
+- **Contexto**: Cada conta ativa precisa simultaneamente de (a) transições elásticas disparadas por eventos (`back.out` ao ativar/desativar via GSAP) e (b) oscilação contínua e fluida de flutuação dentro do loop `useFrame`. Mutar `group.position.z` diretamente nos dois lugares causaria disputa entre o ticker do GSAP e o loop do R3F.
+- **Decisão**: O `useGSAP` interpola exclusivamente um objeto mutável `animProxy.current` (`{ z, scale, activeMix, starScale }`), enquanto o `useFrame` lê esse proxy e soma o deslocamento senoidal contínuo para escrever no `THREE.Group`.
+- **Consequência**: Transições GSAP perfeitamente suaves combinadas com micro-animações contínuas livres de *jitter* ou conflito de estado.
 
 ### ADR-04: Isolamento Híbrido Web / Nativo para Haptics e Wake Lock
 - **Contexto**: As APIs nativas do Capacitor lançam exceções ou não existem em determinados navegadores desktop/mobile Web, enquanto `navigator.vibrate` não existe no iOS Safari.

@@ -10,8 +10,7 @@ gsap.registerPlugin(useGSAP);
  * Botão e menu flutuante artesanal ("Opções") que agrupa:
  * - Escolha dos Mistérios contemplados
  * - Modo de câmera (Foco vs. Terço Inteiro)
- * - Cadência de animação (Stop-Motion vs. Fluido)
- * - Áudio procedural de papel (Som On/Off)
+ * - Áudio procedural de papel (Som Ligado/Desligado)
  */
 export const OptionsMenu: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,12 +22,10 @@ export const OptionsMenu: React.FC = () => {
 
   const currentMystery = useRosaryStore((s) => s.currentMystery);
   const cameraMode = useRosaryStore((s) => s.cameraMode);
-  const stopMotion = useRosaryStore((s) => s.stopMotion);
   const soundEnabled = useRosaryStore((s) => s.soundEnabled);
 
   const selectMystery = useRosaryStore((s) => s.selectMystery);
   const toggleCameraMode = useRosaryStore((s) => s.toggleCameraMode);
-  const toggleStopMotion = useRosaryStore((s) => s.toggleStopMotion);
   const toggleSound = useRosaryStore((s) => s.toggleSound);
 
   // Fecha o menu ao clicar/tocar fora ou pressionar Escape
@@ -86,7 +83,7 @@ export const OptionsMenu: React.FC = () => {
         aria-expanded={isOpen}
         aria-controls={menuId}
         aria-haspopup="dialog"
-        title="Abrir opções de Mistérios, Câmera, Animação e Som"
+        title="Abrir opções de Mistérios, Câmera e Som"
         className={`paper-chip cursor-pointer px-2.5 py-1.5 sm:px-3 sm:py-[7px] ${
           isOpen ? 'ring-2 ring-ochre/70 bg-paper-edge' : ''
         }`}
@@ -158,7 +155,7 @@ export const OptionsMenu: React.FC = () => {
             </select>
           </div>
 
-          {/* Botões de Alternância: Foco, Stop-Motion e Som */}
+          {/* Botões de Alternância: Foco e Som */}
           <div className="space-y-1.5">
             <button
               type="button"
@@ -177,24 +174,6 @@ export const OptionsMenu: React.FC = () => {
                   }`}
                 />
                 {cameraMode === 'focus' ? 'Foco' : 'Terço Inteiro'}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={toggleStopMotion}
-              aria-pressed={stopMotion}
-              title="Alternar cadência Stop-Motion artesanal (Tecla M)"
-              className="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-[5px] bg-[#fffaf0]/75 hover:bg-[#fffcf5] border border-ink-soft/25 text-left transition-colors cursor-pointer"
-            >
-              <span className="text-[0.8rem] font-bold text-ink">Animação</span>
-              <span className="inline-flex items-center gap-1.5 text-[0.76rem] font-extrabold text-navy-deep">
-                <span
-                  className={`w-2 h-2 rounded-full transition-colors ${
-                    stopMotion ? 'bg-terracotta ring-2 ring-terracotta/25' : 'bg-ink-soft/40'
-                  }`}
-                />
-                {stopMotion ? 'Stop-Motion' : 'Fluido'}
               </span>
             </button>
 

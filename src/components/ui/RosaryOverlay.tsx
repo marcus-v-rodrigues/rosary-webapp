@@ -1,10 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { MYSTERIES, type PieceKind } from '../../data/rosaryData';
 import { useRosaryStore } from '../../store/useRosaryStore';
 import { HoverTooltip } from './HoverTooltip';
 import { OptionsMenu } from './OptionsMenu';
+import { PrayerStepContent, type DecadeTab } from './PrayerStepContent';
 
 gsap.registerPlugin(useGSAP);
 
@@ -40,12 +41,21 @@ export const RosaryOverlay: React.FC = () => {
   const resetRosary = useRosaryStore((s) => s.resetRosary);
   const goToBead = useRosaryStore((s) => s.goToBead);
   const toggleCameraMode = useRosaryStore((s) => s.toggleCameraMode);
-  const toggleStopMotion = useRosaryStore((s) => s.toggleStopMotion);
   const toggleCard = useRosaryStore((s) => s.toggleCard);
 
   const step = steps[currentBeadIndex] ?? steps[0];
   const progressPct = ((currentBeadIndex + 1) / steps.length) * 100;
   const mysteryInfo = MYSTERIES[currentMystery];
+  const [decadeTab, setDecadeTab] = useState<DecadeTab>('prayer');
+  const hasDecadeTabs =
+    !isCompleted && step.beadInDecade !== null && step.beadInDecade >= 1 && step.mystery !== null;
+
+  // Ao entrar em nova dezena ou chegar à 10ª Ave-Maria (Glória + Ó meu Jesus), mostra a aba de Oração
+  useEffect(() => {
+    if (step.beadInDecade === null || step.beadInDecade === 0 || step.beadInDecade === 10) {
+      setDecadeTab('prayer');
+    }
+  }, [step.decade, step.beadInDecade, currentMystery]);
 
   // Atalhos de teclado na Web
   useEffect(() => {
@@ -61,8 +71,6 @@ export const RosaryOverlay: React.FC = () => {
         prevBead();
       } else if (e.key === 'v' || e.key === 'V') {
         toggleCameraMode();
-      } else if (e.key === 'm' || e.key === 'M') {
-        toggleStopMotion();
       } else if (e.key === 'h' || e.key === 'H') {
         toggleCard();
       }
@@ -70,14 +78,14 @@ export const RosaryOverlay: React.FC = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [nextBead, prevBead, toggleCameraMode, toggleStopMotion, toggleCard]);
+  }, [nextBead, prevBead, toggleCameraMode, toggleCard]);
 
-  // Volta o scroll do texto da oração para o topo ao mudar de etapa
+  // Volta o scroll do texto da oração para o topo ao mudar de etapa ou aba
   useEffect(() => {
     if (prayerBodyRef.current) {
       prayerBodyRef.current.scrollTop = 0;
     }
-  }, [currentBeadIndex, currentMystery]);
+  }, [currentBeadIndex, currentMystery, decadeTab]);
 
   // Transição animada com GSAP nos textos da oração e indicadores ao avançar contas
   useGSAP(
@@ -113,7 +121,7 @@ export const RosaryOverlay: React.FC = () => {
     },
     {
       scope: overlayRef,
-      dependencies: [currentBeadIndex, currentMystery, isCompleted]
+      dependencies: [currentBeadIndex, currentMystery, isCompleted, decadeTab]
     }
   );
 
@@ -199,7 +207,7 @@ export const RosaryOverlay: React.FC = () => {
       <div className="flex justify-end items-end">
         <main
           ref={prayerPanelRef}
-          className={`w-full md:w-[396px] ${
+          className={`w-full md:w-[432px] ${
             isCardCollapsed ? 'pointer-events-none' : 'pointer-events-auto'
           }`}
         >
@@ -249,30 +257,52 @@ export const RosaryOverlay: React.FC = () => {
                 {step.subtitle && (
                   <p
                     data-gsap="prayer-text"
-                    className="font-serif text-[1.02rem] italic font-semibold text-terracotta mb-2"
+                    className="font-serif text-[0.98rem] italic font-semibold text-terracotta mb-2 leading-snug"
                   >
                     {step.subtitle}
                   </p>
                 )}
 
+                {hasDecadeTabs && (
+                  <div
+                    role="tablist"
+                    aria-label="Alternar entre oração da conta e contemplação do mistério"
+                    className="grid grid-cols-2 gap-1 p-1 mb-2 rounded-[6px] bg-navy-mid/10 border border-ink-soft/15"
+                  >
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={decadeTab === 'prayer'}
+                      onClick={() => setDecadeTab('prayer')}
+                      className={`py-1 px-2 rounded-[4px] text-[0.75rem] font-extrabold transition-all cursor-pointer ${
+                        decadeTab === 'prayer'
+                          ? 'bg-[#fffaf0] text-navy-deep shadow-sm'
+                          : 'text-ink-soft hover:text-navy-deep'
+                      }`}
+                    >
+                      Oração
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={decadeTab === 'contemplation'}
+                      onClick={() => setDecadeTab('contemplation')}
+                      className={`py-1 px-2 rounded-[4px] text-[0.75rem] font-extrabold transition-all cursor-pointer ${
+                        decadeTab === 'contemplation'
+                          ? 'bg-[#fffaf0] text-navy-deep shadow-sm'
+                          : 'text-ink-soft hover:text-navy-deep'
+                      }`}
+                    >
+                      Contemplar Mistério
+                    </button>
+                  </div>
+                )}
+
                 <div
                   ref={prayerBodyRef}
-                  className="prayer-scroll text-[0.88rem] md:text-[0.9rem] leading-[1.52] text-ink max-h-[116px] md:max-h-[158px] overflow-y-auto pr-1.5 mt-1.5 mb-3 select-text space-y-2"
+                  className="prayer-scroll max-h-[28vh] sm:max-h-[32vh] md:max-h-[38vh] overflow-y-auto pr-1.5 mt-1.5 mb-3 select-text"
                 >
-                  {step.paragraphs.map((paragraph, idx) => (
-                    <p key={idx} data-gsap="prayer-text">
-                      {paragraph}
-                    </p>
-                  ))}
-
-                  {step.extraNote && (
-                    <p
-                      data-gsap="prayer-text"
-                      className="text-[0.81rem] text-ink-soft pt-1.5 border-t border-dashed border-ink-soft/30"
-                    >
-                      {step.extraNote}
-                    </p>
-                  )}
+                  <PrayerStepContent step={step} activeTab={decadeTab} />
                 </div>
 
                 {/* Tira interativa das 10 Ave-Marias da dezena atual */}

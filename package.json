@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@capacitor-community/keep-awake": "^6.0.0",
+    "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.0.0",
     "@capacitor/haptics": "^7.0.0",
     "@gsap/react": "^2.1.1",

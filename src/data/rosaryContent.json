@@ -1,0 +1,1152 @@
+{
+  "title": "Terço — conteúdo completo de todos os mistérios",
+  "description": "Base de conteúdo para o aplicativo: todos os 20 mistérios do terço, cada um com passagem bíblica, o que aconteceu, o que contemplar e a graça a pedir, além da ordem de oração de cada dezena.",
+  "week_guide": [
+    {
+      "days": [
+        "segunda-feira",
+        "sábado"
+      ],
+      "group": "Gozosos"
+    },
+    {
+      "days": [
+        "terça-feira",
+        "sexta-feira"
+      ],
+      "group": "Dolorosos"
+    },
+    {
+      "days": [
+        "quarta-feira",
+        "domingo"
+      ],
+      "group": "Gloriosos"
+    },
+    {
+      "days": [
+        "quinta-feira"
+      ],
+      "group": "Luminosos"
+    }
+  ],
+  "decade_prayer": {
+    "steps": [
+      {
+        "id": "our_father",
+        "title": "Pai-Nosso",
+        "repetitions": 1,
+        "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+      },
+      {
+        "id": "hail_mary",
+        "title": "Ave-Maria",
+        "repetitions": 10,
+        "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+      },
+      {
+        "id": "glory_be",
+        "title": "Glória ao Pai",
+        "repetitions": 1,
+        "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+      },
+      {
+        "id": "fatima_prayer",
+        "title": "Ó meu Jesus",
+        "repetitions": 1,
+        "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Salve Rainha",
+    "text": "Salve Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria. Rogai por nós, santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém."
+  },
+  "mysteries": [
+    {
+      "id": "gozosos-1",
+      "group": "Gozosos",
+      "days": [
+        "segunda-feira",
+        "sábado"
+      ],
+      "number": 1,
+      "title": "A Anunciação do anjo a Maria",
+      "biblical_passage": {
+        "text": "“O anjo Gabriel foi enviado por Deus a uma cidade da Galileia, chamada Nazaré, a uma virgem desposada com um homem chamado José, da casa de Davi; e o nome da virgem era Maria. Entrando, o anjo disse-lhe: ‘Ave, cheia de graça, o Senhor é contigo.’ (...) ‘Eis que conceberás e darás à luz um filho, e lhe porás o nome de Jesus. Ele será grande e será chamado Filho do Altíssimo.’ (...) Maria disse: ‘Eis aqui a serva do Senhor; faça-se em mim segundo a tua palavra.’”",
+        "references": [
+          {
+            "book": "Lucas",
+            "chapter": 1,
+            "verse": "26-38"
+          }
+        ]
+      },
+      "what_happened": "Em Nazaré, uma cidade pequena e sem importância, o anjo Gabriel anuncia a Maria, jovem virgem desposada com José, que ela será a Mãe do Salvador. Maria pergunta como isso acontecerá, pois não conhece homem; o anjo explica que o Espírito Santo virá sobre ela e lembra que Isabel, sua parenta estéril e idosa, já está no sexto mês de gravidez — “para Deus nada é impossível”.",
+      "contemplation": "O sim de Maria — livre, confiante e total — é o momento em que a história muda: Deus não impõe a salvação, ele a pede a uma jovem de Nazaré, e ela responde com a fé. A Encarnação começa no silêncio de uma casa pobre, e não num palácio. Maria se declara “serva do Senhor”: a humildade é o caminho pelo qual Deus entra no mundo. Contemplar aqui é aprender a dizer sim sem entender tudo, confiando que Deus cumpre o que promete.",
+      "grace": "disponibilidade para dizer sim a Deus; humildade e pureza de coração.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gozosos-2",
+      "group": "Gozosos",
+      "days": [
+        "segunda-feira",
+        "sábado"
+      ],
+      "number": 2,
+      "title": "A visitação de Maria a Isabel",
+      "biblical_passage": {
+        "text": "“Naqueles dias, Maria partiu apressadamente para a região montanhosa, a uma cidade de Judá. Entrou na casa de Zacarias e saudou Isabel. Quando Isabel ouviu a saudação de Maria, o menino estremeceu no seu seio, e Isabel ficou cheia do Espírito Santo e exclamou: ‘Bendita és tu entre as mulheres e bendito é o fruto do teu ventre! Donde me vem esta honra de vir a mim a mãe do meu Senhor?’”",
+        "references": [
+          {
+            "book": "Lucas",
+            "chapter": 1,
+            "verse": "39-43"
+          }
+        ]
+      },
+      "what_happened": "Logo depois da Anunciação, Maria viaja às pressas para a região montanhosa da Judeia para ajudar Isabel, sua parenta, grávida de João Batista. Ao ouvir a saudação de Maria, Isabel, cheia do Espírito Santo, reconhece nela a Mãe do Senhor, e o menino João estremece de alegria no ventre. Maria responde cantando o Magnificat, o grande cântico de louvor.",
+      "contemplation": "Maria não guarda a graça para si: tendo acabado de receber o maior dom, parte apressadamente para servir. A caridade verdadeira tem pressa. O encontro reúne duas mães e dois filhos, duas promessas que se cumprem juntas; a alegria do Espírito Santo transborda em louvor. Isabel reconhece o que os olhos não veem — que Maria carrega o Senhor — porque o Espírito revela. Contemplar aqui é aprender que a fé se reconhece no serviço e que a alegria de Deus se espalha quando a levamos aos outros.",
+      "grace": "caridade pronta e generosa; alegria em servir os outros.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gozosos-3",
+      "group": "Gozosos",
+      "days": [
+        "segunda-feira",
+        "sábado"
+      ],
+      "number": 3,
+      "title": "O nascimento de Jesus em Belém",
+      "biblical_passage": {
+        "text": "“Naqueles dias, saiu um decreto de César Augusto, ordenando o recenseamento de todo o mundo. (...) José subiu da Galileia, da cidade de Nazaré, à Judeia, à cidade de Davi, chamada Belém, porque era da casa e da família de Davi, para se recensear com Maria, sua esposa, que estava grávida. Enquanto estavam ali, completaram-se os dias de ela dar à luz, e deu à luz o seu filho primogênito, envolveu-o em faixas e deitou-o numa manjedoura, porque não havia lugar para eles na estalagem.” “Glória a Deus nas alturas e paz na terra aos homens de boa vontade.”",
+        "references": [
+          {
+            "book": "Lucas",
+            "chapter": 2,
+            "verse": "1-7"
+          },
+          {
+            "book": "Lucas",
+            "chapter": 2,
+            "verse": "14"
+          }
+        ]
+      },
+      "what_happened": "Por causa do censo ordenado por César Augusto, José e Maria viajam de Nazaré a Belém, cidade de Davi. Não há lugar para eles na estalagem, e Jesus nasce numa manjedoura, entre os animais. Os primeiros a saber da notícia não são os poderosos, mas pastores pobres, avisados por anjos no campo durante a noite.",
+      "contemplation": "Deus nasce pobre, numa manjedoura: o Rei do universo escolhe a pobreza e a pequenez. Os pastores — os últimos da sociedade, sem voz nem prestígio — são os primeiros convidados ao presépio. Maria “guardava todas essas coisas e as meditava no coração”: diante do mistério, ela não explica, ela contempla. Contemplar aqui é aprender a reconhecer Deus no pequeno e no pobre, e a guardar a Palavra no coração como Maria.",
+      "grace": "pobreza de espírito e desapego; acolher Jesus com coração simples e pobre.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gozosos-4",
+      "group": "Gozosos",
+      "days": [
+        "segunda-feira",
+        "sábado"
+      ],
+      "number": 4,
+      "title": "A apresentação de Jesus no Templo",
+      "biblical_passage": {
+        "text": "“Quando se completaram os dias da purificação, segundo a Lei de Moisés, levaram o menino a Jerusalém para o apresentar ao Senhor, conforme está escrito na Lei: todo primogênito do sexo masculino será consagrado ao Senhor. (...) Havia em Jerusalém um homem chamado Simeão, justo e piedoso, que esperava a consolação de Israel. Tomou o menino nos braços, bendisse a Deus e disse: ‘Agora, Senhor, podes deixar o teu servo ir em paz, segundo a tua palavra, porque os meus olhos viram a tua salvação.’” “E a ti, uma espada transpassará a tua alma.”",
+        "references": [
+          {
+            "book": "Lucas",
+            "chapter": 2,
+            "verse": "22-30"
+          },
+          {
+            "book": "Lucas",
+            "chapter": 2,
+            "verse": "35"
+          }
+        ]
+      },
+      "what_happened": "Quarenta dias depois do nascimento, conforme a Lei, Maria e José levam Jesus ao Templo de Jerusalém para apresentá-lo ao Senhor, oferecendo o sacrifício dos pobres: duas rolas. Simeão, um ancião que esperava o Messias a vida inteira, toma o Menino nos braços e reconhece nele a salvação. A profetisa Ana, de 84 anos, anuncia o Menino a todos os que esperavam a redenção.",
+      "contemplation": "Maria e José, mesmo sendo a Mãe de Deus e o pai adotivo do Salvador, obedecem humildemente à Lei: a santidade não dispensa a obediência. Simeão é o retrato da espera fiel: uma vida inteira de oração se cumpre num instante, ao segurar o Menino. Mas a profecia da espada já anuncia que a alegria do encontro carrega a sombra da cruz — Maria guardará essa palavra no coração até o Calvário.",
+      "grace": "obediência à vontade de Deus; pureza e entrega total.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gozosos-5",
+      "group": "Gozosos",
+      "days": [
+        "segunda-feira",
+        "sábado"
+      ],
+      "number": 5,
+      "title": "A perda e o encontro de Jesus no Templo",
+      "biblical_passage": {
+        "text": "“Seus pais iam todos os anos a Jerusalém para a festa da Páscoa. Quando ele completou doze anos, subiram para a festa, como de costume. Terminados os dias, quando voltavam, o menino Jesus ficou em Jerusalém sem que os pais o soubessem. (...) Depois de três dias, encontraram-no no Templo, sentado no meio dos doutores, ouvindo-os e interrogando-os; e todos os que o ouviam se admiravam da sua inteligência e das suas respostas. (...) Ele desceu com eles para Nazaré e era-lhes submisso. (...) E Jesus crescia em sabedoria, estatura e graça, diante de Deus e dos homens.”",
+        "references": [
+          {
+            "book": "Lucas",
+            "chapter": 2,
+            "verse": "41-52"
+          }
+        ]
+      },
+      "what_happened": "Na peregrinação da Páscoa, Jesus, com doze anos, fica em Jerusalém sem que Maria e José percebam. Depois de três dias de busca angustiada, encontram-no no Templo, no meio dos mestres, ouvindo e fazendo perguntas que admiram a todos. À pergunta da Mãe, ele responde: “Não sabíeis que devo estar na casa de meu Pai?” Depois volta a Nazaré e vive submisso aos pais por longos anos.",
+      "contemplation": "A angústia de Maria e José — três dias de busca — é imagem dos três dias do sepulcro: perder Jesus dói, e encontrá-lo é a maior alegria. Jesus, já consciente de sua missão, não despreza a vida comum: volta a Nazaré e vive 18 anos de vida oculta, trabalhando e obedecendo. A maior parte da vida de Jesus foi ordinária — e foi santa. Contemplar aqui é aprender a buscar Jesus quando ele parece perdido e a santificar a vida comum, o trabalho e a família.",
+      "grace": "buscar Jesus quando ele parece perdido; fidelidade na vida comum e oculta.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dolorosos-1",
+      "group": "Dolorosos",
+      "days": [
+        "terça-feira",
+        "sexta-feira"
+      ],
+      "number": 1,
+      "title": "A agonia de Jesus no Horto das Oliveiras",
+      "biblical_passage": {
+        "text": "“Retirando-se, foi, como de costume, ao monte das Oliveiras, e os discípulos o seguiram. (...) Afastou-se deles a uma distância de um tiro de pedra e, ajoelhando-se, orava: ‘Pai, se queres, afasta de mim este cálice; contudo, não seja feita a minha vontade, e sim a tua.’ Apareceu-lhe um anjo do céu que o confortava. E, em agonia, orava ainda mais intensamente, e o suor se lhe tornou como gotas de sangue caindo sobre a terra.”",
+        "references": [
+          {
+            "book": "Lucas",
+            "chapter": 22,
+            "verse": "39-44"
+          }
+        ]
+      },
+      "what_happened": "Depois da Última Ceia, Jesus vai ao Getsêmani com Pedro, Tiago e João. Afasta-se um pouco para rezar sozinho, enquanto os discípulos, vencidos pelo sono, não conseguem vigiar com ele nem uma hora. É a noite da traição: Judas já está a caminho com os soldados e os guardas do Templo.",
+      "contemplation": "Jesus sente medo e angústia como nós — ele assume de verdade a nossa humanidade, sem fingir. Sozinho diante do sofrimento que se aproxima, não foge: entrega-se à vontade do Pai com a oração mais difícil já feita: “não seja feita a minha vontade”. Deus não tira o cálice, mas envia um anjo para confortá-lo: nas nossas agonias, a força também vem de Deus, e a oração perseverante é o lugar onde a recebemos. Contemplar aqui é ficar com Jesus no Horto, em silêncio, quando a fé é só confiança no escuro.",
+      "grace": "confiança e abandono à vontade de Deus nas horas difíceis; perseverança na oração quando tudo parece escuro.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dolorosos-2",
+      "group": "Dolorosos",
+      "days": [
+        "terça-feira",
+        "sexta-feira"
+      ],
+      "number": 2,
+      "title": "A flagelação de Jesus",
+      "biblical_passage": {
+        "text": "“Pilatos mandou então flagelar Jesus.” “Ele foi ferido por causa de nossas transgressões, esmagado por causa de nossas iniquidades; o castigo que nos salva pesou sobre ele, e por suas feridas fomos curados.”",
+        "references": [
+          {
+            "book": "João",
+            "chapter": 19,
+            "verse": "1"
+          },
+          {
+            "book": "Isaías",
+            "chapter": 53,
+            "verse": "5"
+          }
+        ]
+      },
+      "what_happened": "Condenado sem culpa, Jesus é amarrado à coluna e açoitado pelos soldados romanos. Pilatos esperava que o castigo bastasse para acalmar a multidão que pedia a sua morte — mas não bastou, e a violência só aumentou.",
+      "contemplation": "Cada ferida de Jesus carrega um pecado nosso: o profeta Isaías já o havia anunciado séculos antes como o Servo Sofredor. Inocente, ele não se revolta nem se defende — sofre em silêncio, com paciência, o castigo que era nosso. As chagas de Jesus são o preço da nossa cura. Contemplar aqui é olhar para cada ferida e reconhecer nela o amor que se deixa ferir por nós, sem jamais deixar de amar.",
+      "grace": "arrependimento sincero dos pecados e pureza de coração; suportar dores e humilhações com paciência, unidos a Jesus.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dolorosos-3",
+      "group": "Dolorosos",
+      "days": [
+        "terça-feira",
+        "sexta-feira"
+      ],
+      "number": 3,
+      "title": "A coroação de espinhos",
+      "biblical_passage": {
+        "text": "“Os soldados do governador levaram Jesus para o pretório e reuniram em torno dele toda a tropa. Despiram-no e vestiram-lhe um manto escarlate; teceram uma coroa de espinhos e a colocaram na cabeça dele. Puseram-lhe uma vara na mão direita e, ajoelhando-se diante dele, zombavam: ‘Salve, rei dos judeus!’ Cuspiam nele e, tomando a vara, batiam-lhe na cabeça.”",
+        "references": [
+          {
+            "book": "Mateus",
+            "chapter": 27,
+            "verse": "27-30"
+          }
+        ]
+      },
+      "what_happened": "Os soldados transformam a realeza de Jesus em escárnio: coroa de espinhos no lugar da coroa de ouro, manto escarlate no lugar do manto real, uma vara no lugar do cetro — tudo encenado para humilhá-lo diante de toda a tropa.",
+      "contemplation": "O Rei do universo é coroado de espinhos e tratado como farsa. Jesus responde com mansidão: não revida, não amaldiçoa, não desce do trono da cruz. Cada zombaria, cada cuspe e cada golpe reparam as ofensas, as blasfêmias e os pecados de orgulho e de vaidade — os espinhos nasceram da maldição do pecado, e Jesus os assume na própria cabeça. Contemplar aqui é reconhecer o verdadeiro Rei na figura mais humilhada e aprender que a grandeza de Deus se mostra na mansidão.",
+      "grace": "humildade verdadeira e espírito de reparação; vencer o orgulho e a vaidade.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dolorosos-4",
+      "group": "Dolorosos",
+      "days": [
+        "terça-feira",
+        "sexta-feira"
+      ],
+      "number": 4,
+      "title": "Jesus carrega a cruz a caminho do Calvário",
+      "biblical_passage": {
+        "text": "“Jesus, carregando ele mesmo a cruz, saiu para o lugar chamado Calvário.” “Enquanto o levavam, agarraram um certo Simão de Cirene, que voltava do campo, e puseram-lhe a cruz às costas, para que a carregasse atrás de Jesus. Seguia-o uma grande multidão do povo, e mulheres que batiam no peito e choravam por ele. Jesus voltou-se para elas e disse: ‘Filhas de Jerusalém, não choreis por mim; chorai por vós mesmas e por vossos filhos.’”",
+        "references": [
+          {
+            "book": "João",
+            "chapter": 19,
+            "verse": "17"
+          },
+          {
+            "book": "Lucas",
+            "chapter": 23,
+            "verse": "26-28"
+          }
+        ]
+      },
+      "what_happened": "Ferido e exausto, Jesus caminha até o Calvário carregando a cruz. Simão de Cirene, um estrangeiro que voltava do campo, é obrigado pelos soldados a ajudá-lo. No caminho, Jesus encontra sua Mãe, que o acompanha em silêncio, e as mulheres de Jerusalém que choram por ele.",
+      "contemplation": "O peso da cruz é o peso dos nossos pecados — e Jesus o carrega sem soltar. Ele cai e se levanta, sem desistir, mostrando que o caminho da cruz se faz passo a passo. Ninguém carrega a cruz sozinho: Simão ajuda sem querer e acaba participando da redenção; Maria acompanha sem palavras, com a presença. O caminho do Calvário é o caminho de cada dia — e Jesus o percorre primeiro, por nós, para que possamos percorrê-lo com ele.",
+      "grace": "perseverança para não desistir no caminho; força para aceitar a própria cruz de cada dia.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dolorosos-5",
+      "group": "Dolorosos",
+      "days": [
+        "terça-feira",
+        "sexta-feira"
+      ],
+      "number": 5,
+      "title": "A crucificação e a morte de Jesus",
+      "biblical_passage": {
+        "text": "“Junto à cruz de Jesus estavam sua mãe, a irmã de sua mãe, Maria de Cléofas, e Maria Madalena. Jesus, ao ver sua mãe e, ao lado dela, o discípulo que ele amava, disse à mãe: ‘Mulher, eis o teu filho!’ Depois disse ao discípulo: ‘Eis a tua mãe!’” “E Jesus, dando um grande grito, disse: ‘Pai, em tuas mãos entrego o meu espírito.’ E, dizendo isso, expirou.”",
+        "references": [
+          {
+            "book": "João",
+            "chapter": 19,
+            "verse": "25-27"
+          },
+          {
+            "book": "Lucas",
+            "chapter": 23,
+            "verse": "46"
+          }
+        ]
+      },
+      "what_happened": "Pregado na cruz entre dois ladrões, no alto do Calvário, Jesus perdoa os que o matam — “Pai, perdoa-lhes, porque não sabem o que fazem” —, entrega Maria como Mãe de todos nós e morre. O véu do Templo se rasga ao meio, a terra treme, e o centurião romano confessa: “Verdadeiramente este era o Filho de Deus.”",
+      "contemplation": "Na cruz, Jesus ama até o fim: perdoa os inimigos, confia a Mãe ao discípulo amado e o discípulo à Mãe, e entrega o espírito ao Pai. A morte de Jesus não é uma derrota — é o momento em que a salvação se cumpre, o Cordeiro que tira o pecado do mundo. Aos pés da cruz, Maria sofre com o Filho em silêncio e se torna Mãe da Igreja. Contemplar aqui é ficar aos pés da cruz como Maria e João: sem fugir do sofrimento, recebendo o perdão e a Mãe que Jesus nos dá.",
+      "grace": "perdão de coração e amor até aos inimigos; entrega total da própria vida nas mãos de Deus.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gloriosos-1",
+      "group": "Gloriosos",
+      "days": [
+        "quarta-feira",
+        "domingo"
+      ],
+      "number": 1,
+      "title": "A ressurreição de Jesus",
+      "biblical_passage": {
+        "text": "“Depois do sábado, ao amanhecer do primeiro dia da semana, Maria Madalena e a outra Maria foram ver o sepulcro. E eis que houve um grande terremoto: um anjo do Senhor desceu do céu, rolou a pedra e sentou-se sobre ela. (...) O anjo disse às mulheres: ‘Não tenhais medo! Sei que procurais Jesus, o crucificado. Ele não está aqui; ressuscitou, como havia dito.’” “Maria Madalena foi anunciar aos discípulos: ‘Vi o Senhor!’”",
+        "references": [
+          {
+            "book": "Mateus",
+            "chapter": 28,
+            "verse": "1-6"
+          },
+          {
+            "book": "João",
+            "chapter": 20,
+            "verse": "18"
+          }
+        ]
+      },
+      "what_happened": "Na madrugada do terceiro dia, as mulheres vão ao sepulcro para ungir o corpo de Jesus e o encontram vazio: a pedra foi removida e um anjo anuncia a ressurreição. Jesus aparece primeiro a Maria Madalena, que chora junto ao túmulo, depois a Pedro, aos discípulos de Emaús e aos apóstolos reunidos. A morte é vencida.",
+      "contemplation": "O sepulcro vazio é a maior notícia da história: a morte não teve a última palavra. O Ressuscitado é o mesmo Jesus — com as chagas nas mãos e no lado — mas glorioso, não mais sujeito à morte. A fé dos apóstolos não nasce de uma ideia, mas do encontro com uma pessoa viva. Maria Madalena, a primeira testemunha, era aquela de quem Jesus expulsara sete demônios: quem mais foi perdoado, mais ama e mais anuncia. Contemplar aqui é crer que nenhuma morte — nenhum pecado, nenhuma perda, nenhum fracasso — é definitiva para quem está em Cristo.",
+      "grace": "fé viva na ressurreição; esperança diante da morte, do sofrimento e dos fracassos.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gloriosos-2",
+      "group": "Gloriosos",
+      "days": [
+        "quarta-feira",
+        "domingo"
+      ],
+      "number": 2,
+      "title": "A ascensão de Jesus ao céu",
+      "biblical_passage": {
+        "text": "“Depois de lhes ter falado, o Senhor Jesus foi elevado ao céu e sentou-se à direita de Deus.” “Enquanto os abençoava, afastou-se deles e foi elevado ao céu. (...) E eis que dois homens vestidos de branco se puseram junto deles e disseram: ‘Homens da Galileia, por que estais olhando para o céu? Esse Jesus, que vos foi arrebatado para o céu, virá do mesmo modo como o vistes partir.’”",
+        "references": [
+          {
+            "book": "Marcos",
+            "chapter": 16,
+            "verse": "19"
+          },
+          {
+            "book": "Lucas",
+            "chapter": 24,
+            "verse": "51"
+          },
+          {
+            "book": "Atos dos Apóstolos",
+            "chapter": 1,
+            "verse": "10-11"
+          }
+        ]
+      },
+      "what_happened": "Quarenta dias depois da Páscoa, no Monte das Oliveiras, Jesus abençoa os apóstolos e sobe ao céu diante dos seus olhos, prometendo o Espírito Santo e a sua volta gloriosa.",
+      "contemplation": "Jesus não abandona os seus: ele vai preparar um lugar e envia o Espírito Santo para ficar conosco. A ascensão abre o céu para a humanidade — onde está a Cabeça, estará também o corpo. O céu não é uma fuga do mundo: os anjos mandam os apóstolos parar de olhar para cima e voltar à missão: “sereis minhas testemunhas até os confins da terra”. Contemplar aqui é viver com o coração no céu e os pés na missão.",
+      "grace": "desejo do céu e da vida eterna; coragem para testemunhar Cristo no mundo.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gloriosos-3",
+      "group": "Gloriosos",
+      "days": [
+        "quarta-feira",
+        "domingo"
+      ],
+      "number": 3,
+      "title": "A vinda do Espírito Santo (Pentecostes)",
+      "biblical_passage": {
+        "text": "“Chegando o dia de Pentecostes, estavam todos reunidos no mesmo lugar. De repente, veio do céu um ruído como de um vento impetuoso, que encheu toda a casa onde estavam sentados. Apareceram-lhes línguas como de fogo, que se repartiram e pousaram sobre cada um deles. Todos ficaram cheios do Espírito Santo e começaram a falar em outras línguas, conforme o Espírito lhes concedia que falassem.”",
+        "references": [
+          {
+            "book": "Atos dos Apóstolos",
+            "chapter": 2,
+            "verse": "1-4"
+          }
+        ]
+      },
+      "what_happened": "Cinquenta dias depois da Páscoa, os apóstolos, reunidos com Maria em oração no Cenáculo, recebem o Espírito Santo. Pedro, o mesmo que negara Jesus três vezes, prega com ousadia diante da multidão, e cerca de três mil pessoas se convertem e são batizadas no mesmo dia. Nasce a Igreja.",
+      "contemplation": "O medo se transforma em ousadia: os mesmos homens trancados por medo da perseguição saem às ruas para anunciar Cristo. O Espírito dá línguas novas — a mensagem é entendida por gente de todas as nações — e coragem nova. O mesmo Espírito que desceu sobre Maria e os apóstolos habita em nós pelo batismo e pela crisma. Pentecostes não é um evento do passado: é a vida da Igreja, todos os dias.",
+      "grace": "abertura aos dons do Espírito Santo; ousadia para anunciar o Evangelho.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gloriosos-4",
+      "group": "Gloriosos",
+      "days": [
+        "quarta-feira",
+        "domingo"
+      ],
+      "number": 4,
+      "title": "A assunção de Maria ao céu",
+      "biblical_passage": {
+        "text": "“Apareceu no céu um grande sinal: uma mulher vestida do sol, tendo a lua debaixo dos pés e sobre a cabeça uma coroa de doze estrelas.” “Todas as gerações me chamarão bem-aventurada, porque o Todo-poderoso fez grandes coisas em meu favor.”",
+        "references": [
+          {
+            "book": "Apocalipse",
+            "chapter": 12,
+            "verse": "1"
+          },
+          {
+            "book": "Lucas",
+            "chapter": 1,
+            "verse": "48-49"
+          }
+        ]
+      },
+      "what_happened": "Ao fim de sua vida terrena, Maria é elevada de corpo e alma à glória do céu. A Igreja sempre creu nisso — é a festa mais antiga em honra de Maria — e o dogma foi proclamado solenemente pelo Papa Pio XII em 1950.",
+      "contemplation": "Maria, a primeira discípula, é a primeira a participar plenamente da ressurreição do Filho: nela, a Igreja já vê o que será. A assunção diz que o corpo também é chamado à glória — a salvação não é só da alma, é da pessoa inteira. Maria, agora glorificada no céu, não está longe: continua sendo Mãe, atenta e intercessora, como em Caná e como aos pés da cruz.",
+      "grace": "esperança firme na vida eterna; devoção filial a Maria.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gloriosos-5",
+      "group": "Gloriosos",
+      "days": [
+        "quarta-feira",
+        "domingo"
+      ],
+      "number": 5,
+      "title": "A coroação de Maria como Rainha do céu e da terra",
+      "biblical_passage": {
+        "text": "“Apareceu no céu um grande sinal: uma mulher vestida do sol, tendo a lua debaixo dos pés e sobre a cabeça uma coroa de doze estrelas.” “À tua direita está a rainha, ornada de ouro de Ofir.” “Ele será grande e será chamado Filho do Altíssimo; o Senhor Deus lhe dará o trono de Davi, seu pai; ele reinará para sempre sobre a casa de Jacó, e o seu reino não terá fim.”",
+        "references": [
+          {
+            "book": "Apocalipse",
+            "chapter": 12,
+            "verse": "1"
+          },
+          {
+            "book": "Salmos",
+            "chapter": 45,
+            "verse": "10"
+          },
+          {
+            "book": "Lucas",
+            "chapter": 1,
+            "verse": "32-33"
+          }
+        ]
+      },
+      "what_happened": "Maria, Mãe do Rei, é coroada Rainha do céu e da terra, exaltada acima dos anjos e dos santos. A Igreja celebra essa coroação na festa de Nossa Senhora Rainha, encerrando o ciclo do rosário com a glória da Mãe.",
+      "contemplation": "A serva de Nazaré, que se declarou escrava do Senhor, é coroada Rainha — a humildade exaltada até o trono. Maria não reina para si mesma: como Rainha e Mãe, ela reina para interceder por nós, atenta às nossas necessidades, como fez nas bodas de Caná. O rosário termina com a Rainha que é Mãe — e a última palavra do terço é a confiança de filhos que sabem a quem recorrer.",
+      "grace": "confiança total na intercessão de Maria; perseverança final na fé.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "luminosos-1",
+      "group": "Luminosos",
+      "days": [
+        "quinta-feira"
+      ],
+      "number": 1,
+      "title": "O batismo de Jesus no Jordão",
+      "biblical_passage": {
+        "text": "“Então Jesus veio da Galileia ao Jordão, ter com João, para ser batizado por ele. João tentava dissuadi-lo, dizendo: ‘Eu é que preciso ser batizado por ti, e tu vens a mim?’ Jesus respondeu: ‘Deixa por agora, pois convém que cumpramos toda a justiça.’ Batizado Jesus, eis que os céus se abriram e ele viu o Espírito de Deus descendo como pomba e vindo sobre ele. E eis que uma voz dos céus dizia: ‘Este é o meu Filho amado, em quem me comprazo.’”",
+        "references": [
+          {
+            "book": "Mateus",
+            "chapter": 3,
+            "verse": "13-17"
+          }
+        ]
+      },
+      "what_happened": "Jesus, sem pecado, entra na fila dos pecadores para ser batizado por João no Jordão. João hesita, mas Jesus insiste. Ao sair das águas, o céu se abre e a Santíssima Trindade se manifesta: o Pai fala, o Filho é batizado e o Espírito desce como pomba. É o início da vida pública de Jesus.",
+      "contemplation": "A humildade de Jesus, que se faz solidário conosco até no batismo de arrependimento, assumindo a nossa condição para nos elevar. No batismo, o céu também se abriu sobre nós: pelo batismo, somos feitos filhos de Deus e o Espírito habita em nós. A voz do Pai — “este é o meu Filho amado” — é dita também sobre cada batizado. Contemplar aqui é lembrar quem somos: filhos amados, chamados a viver como Jesus viveu.",
+      "grace": "viver como filho de Deus; renovar as promessas do batismo.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "luminosos-2",
+      "group": "Luminosos",
+      "days": [
+        "quinta-feira"
+      ],
+      "number": 2,
+      "title": "As bodas de Caná",
+      "biblical_passage": {
+        "text": "“Houve um casamento em Caná da Galileia, e a mãe de Jesus estava lá. Faltando o vinho, a mãe de Jesus lhe disse: ‘Eles não têm mais vinho.’ Jesus respondeu: ‘Mulher, que há entre mim e ti? Ainda não chegou a minha hora.’ Sua mãe disse aos serventes: ‘Fazei tudo o que ele vos disser.’” “Jesus fez este primeiro sinal em Caná da Galileia, manifestou a sua glória, e os seus discípulos creram nele.”",
+        "references": [
+          {
+            "book": "João",
+            "chapter": 2,
+            "verse": "1-5"
+          },
+          {
+            "book": "João",
+            "chapter": 2,
+            "verse": "11"
+          }
+        ]
+      },
+      "what_happened": "Numa festa de casamento em Caná, Maria percebe a falta de vinho antes de todos e intercede junto a Jesus. Os serventes obedecem, enchem as talhas de água, e Jesus a transforma no melhor vinho. É o primeiro sinal de Jesus, que manifesta a sua glória e faz os discípulos crerem.",
+      "contemplation": "Maria, que vê a necessidade e intercede por nós antes mesmo de pedirmos; a obediência simples dos serventes — “fazei tudo o que ele vos disser” — que é a última palavra de Maria no Evangelho e o resumo da vida cristã. Jesus transforma o comum em festa: a água em vinho, a nossa vida em graça. O primeiro milagre acontece numa festa de casamento, porque Deus abençoa o amor humano e o eleva. Contemplar aqui é confiar na intercessão de Maria e obedecer à palavra de Jesus, mesmo sem entender.",
+      "grace": "confiança na intercessão de Maria; obediência à palavra de Jesus.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "luminosos-3",
+      "group": "Luminosos",
+      "days": [
+        "quinta-feira"
+      ],
+      "number": 3,
+      "title": "O anúncio do Reino de Deus e o convite à conversão",
+      "biblical_passage": {
+        "text": "“Depois que João foi preso, Jesus foi para a Galileia, proclamando o Evangelho de Deus: ‘O tempo se cumpriu, e o Reino de Deus está próximo. Arrependei-vos e crede no Evangelho.’” “Jesus percorria toda a Galileia, ensinando nas sinagogas, proclamando o Evangelho do Reino e curando todas as doenças e enfermidades do povo.”",
+        "references": [
+          {
+            "book": "Marcos",
+            "chapter": 1,
+            "verse": "14-15"
+          },
+          {
+            "book": "Mateus",
+            "chapter": 4,
+            "verse": "23"
+          }
+        ]
+      },
+      "what_happened": "Depois do batismo e da tentação no deserto, Jesus começa a pregar: o Reino de Deus chegou, é preciso converter-se e crer. Ele anuncia com palavras e com obras — ensinando, curando os doentes, libertando os oprimidos e comendo com os pecadores.",
+      "contemplation": "O Reino não é um lugar distante nem um futuro vago: é o próprio Jesus presente no meio de nós. Converter-se é mudar de vida, deixar o pecado e voltar-se para Deus — não uma vez, mas todos os dias. Nas curas e nos milagres, Jesus mostra o rosto misericordioso do Pai: o Reino chega onde há perdão, cura e acolhida. Contemplar aqui é perguntar: o que precisa mudar na minha vida para o Reino chegar?",
+      "grace": "conversão verdadeira do coração; fé viva no Evangelho.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "luminosos-4",
+      "group": "Luminosos",
+      "days": [
+        "quinta-feira"
+      ],
+      "number": 4,
+      "title": "A transfiguração de Jesus",
+      "biblical_passage": {
+        "text": "“Jesus tomou consigo Pedro, Tiago e João, seu irmão, e levou-os a um alto monte, a sós. E foi transfigurado diante deles: o seu rosto brilhou como o sol, e as suas roupas ficaram brancas como a luz. E eis que lhes apareceram Moisés e Elias, conversando com ele. Uma nuvem luminosa os envolveu, e uma voz disse: ‘Este é o meu Filho amado, em quem pus todo o meu agrado; escutai-o!’”",
+        "references": [
+          {
+            "book": "Mateus",
+            "chapter": 17,
+            "verse": "1-5"
+          }
+        ]
+      },
+      "what_happened": "No alto do monte, pouco antes da Paixão, Jesus mostra por um instante aos três apóstolos a glória da sua divindade. Moisés, a Lei, e Elias, os profetas, aparecem ao seu lado, confirmando que ele é o cumprimento de todas as Escrituras. Pedro quer ficar ali para sempre; a voz do Pai ordena escutar o Filho.",
+      "contemplation": "A glória escondida na humanidade de Jesus se revela por um momento — a mesma glória que a cruz vai esconder. A transfiguração é um consolo antecipado: os apóstolos precisarão lembrar dessa luz quando chegar a escuridão do Getsêmani e do Calvário. A voz do Pai — “escutai-o” — é a ordem que vale para toda a vida: acima de Moisés e Elias, acima de todas as vozes, escutar Jesus. Contemplar aqui é guardar a luz dos momentos de glória para atravessar os momentos de cruz.",
+      "grace": "fé firme nos momentos de escuridão; escutar Jesus acima de todas as vozes.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    },
+    {
+      "id": "luminosos-5",
+      "group": "Luminosos",
+      "days": [
+        "quinta-feira"
+      ],
+      "number": 5,
+      "title": "A instituição da Eucaristia",
+      "biblical_passage": {
+        "text": "“Tendo amado os seus que estavam no mundo, amou-os até o fim.” “Tomou o pão, deu graças, partiu-o e deu-o a eles, dizendo: ‘Isto é o meu corpo, que é entregue por vós; fazei isto em memória de mim.’ Do mesmo modo, depois da ceia, tomou o cálice, dizendo: ‘Este cálice é a nova aliança no meu sangue, derramado por vós.’”",
+        "references": [
+          {
+            "book": "João",
+            "chapter": 13,
+            "verse": "1"
+          },
+          {
+            "book": "Lucas",
+            "chapter": 22,
+            "verse": "19-20"
+          }
+        ]
+      },
+      "what_happened": "Na Última Ceia, na véspera da Paixão, Jesus toma o pão e o vinho e os entrega como seu Corpo e Sangue. Institui a Eucaristia e o sacerdócio, para que o seu sacrifício se tornasse presente em todos os tempos. Antes da ceia, lava os pés dos discípulos, mostrando que amar é servir — e que o maior serve os menores.",
+      "contemplation": "Jesus se dá por inteiro e fica conosco na Eucaristia. Em cada Missa, o sacrifício da cruz se torna presente no altar, e recebemos o mesmo Corpo entregue por nós. O amor que se faz pão é o mesmo amor que lava os pés: entrega e serviço são uma coisa só. Contemplar aqui é aprender a amar como Jesus amou — até o fim, de joelhos, servindo — e a reconhecer na Eucaristia o centro da vida cristã.",
+      "grace": "amor à Eucaristia e à Santa Missa; espírito de serviço e de entrega aos irmãos.",
+      "decade_prayer": {
+        "steps": [
+          {
+            "id": "our_father",
+            "title": "Pai-Nosso",
+            "repetitions": 1,
+            "text": "Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."
+          },
+          {
+            "id": "hail_mary",
+            "title": "Ave-Maria",
+            "repetitions": 10,
+            "text": "Ave Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus. Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém."
+          },
+          {
+            "id": "glory_be",
+            "title": "Glória ao Pai",
+            "repetitions": 1,
+            "text": "Glória ao Pai, ao Filho e ao Espírito Santo, como era no princípio, agora e sempre. Amém."
+          },
+          {
+            "id": "fatima_prayer",
+            "title": "Ó meu Jesus",
+            "repetitions": 1,
+            "text": "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."
+          }
+        ]
+      }
+    }
+  ]
+}

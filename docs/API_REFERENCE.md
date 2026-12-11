@@ -89,8 +89,7 @@ Calcula as coordenadas `(x, y, baseZ)`, ângulos tangenciais e curvas `THREE.Cat
 | `isCompleted` | `boolean` | `false` | Sim | `true` quando o usuário conclui a última etapa (Salve Rainha). |
 | `steps` | `PrayerStep[]` | `buildPrayerSteps(...)` | Derivado | Lista das 62 etapas correspondente a `currentMystery`. |
 | `cameraMode` | `'focus' \| 'overview'` | `'focus'` | Sim | `'focus'` acompanha de perto a conta ativa; `'overview'` enquadra o terço inteiro. |
-| `stopMotion` | `boolean` | `true` | Sim | Quando `true`, quantiza micro-oscilações 3D em `~11 fps`. |
-| `soundEnabled` | `boolean` | `false` | Não | Ativa/desativa o sintetizador de áudio de papel (inicia `false` por política de autoplay). |
+| `soundEnabled` | `boolean` | `true` | Sim | Ativa/desativa o sintetizador de áudio de papel (ativo por padrão). |
 | `isCardCollapsed` | `boolean` | `false` | Não | Controla se o cartão de texto da oração está recolhido. |
 | `hoveredPiece` | `HoveredPieceInfo \| null` | `null` | Não | Dados e coordenadas de tela `(clientX, clientY)` da peça sob o cursor. |
 
@@ -105,7 +104,6 @@ Calcula as coordenadas `(x, y, baseZ)`, ângulos tangenciais e curvas `THREE.Cat
 | `goToBead` | `(index: number) => void` | Salta diretamente para qualquer índice `0..61` (com *clamp* seguro). |
 | `goToPiece` | `(pieceId: string) => void` | Localiza a etapa associada ao `pieceId` 3D clicado (resolvendo o Entremeio entre entrada `6` e encerramento `61`). |
 | `toggleCameraMode` | `() => void` | Alterna entre `'focus'` e `'overview'`. |
-| `toggleStopMotion` | `() => void` | Alterna entre cadência artesanal `11 fps` e fluida `60 fps`. |
 | `toggleSound` | `() => void` | Liga ou desliga os efeitos sonoros procedurais. |
 | `toggleCard` | `() => void` | Recolhe ou exibe o painel de oração com animação GSAP. |
 | `setHoveredPiece` | `(info: HoveredPieceInfo \| null) => void` | Atualiza ou limpa o estado da *tooltip* 2D ao passar o cursor nas peças 3D. |
@@ -203,11 +201,10 @@ Inicializa (na primeira chamada) e retorna o singleton `PaperMaterialFactory` co
 |------|------|-------------|-----------|
 | `piece` | `RosaryPieceSpec` | Sim | Especificação geométrica e posicional da peça. |
 | `visualState` | `BeadVisualState` | Sim | `'unprayed'`, `'active'` ou `'prayed'`. |
-| `stopMotion` | `boolean` | Sim | Ativa quantização temporal de `~11 fps` na oscilação da peça ativa. |
 
 ### `<DioramaBackdrop />`
 - **Arquivo**: [`src/components/canvas/DioramaBackdrop.tsx`](../src/components/canvas/DioramaBackdrop.tsx)
-- **Props**: `{ stopMotion: boolean }`.
+- **Props**: Nenhuma.
 - Constrói e anima suavemente a lua hachurada e as 10 estrelas sobre o cenário florestal noturno de papel recortado.
 
 ---
@@ -217,7 +214,7 @@ Inicializa (na primeira chamada) e retorna o singleton `PaperMaterialFactory` co
 ### `<RosaryOverlay />`
 - **Arquivo**: [`src/components/ui/RosaryOverlay.tsx`](../src/components/ui/RosaryOverlay.tsx)
 - **Props**: Nenhuma.
-- Renderiza o cabeçalho com seletor de Mistérios e barra de progresso, os chips de controle (Foco/Geral, Stop-Motion/Fluido, Som, Ocultar Oração), o cartão de oração com fita kraft, a tira clicável das 10 Ave-Marias da dezena atual e gerencia atalhos globais de teclado (`Espaço`, `←`, `→`, `V`, `M`, `H`).
+- Renderiza o cabeçalho com progresso, o botão de ocultar/mostrar oração, o menu `Opções` (Mistérios, Enquadramento e Som), o cartão de oração com fita kraft, a tira clicável das 10 Ave-Marias da dezena atual e gerencia atalhos globais de teclado (`Espaço`, `←`, `→`, `V`, `H`).
 
 ### `<HoverTooltip />`
 - **Arquivo**: [`src/components/ui/HoverTooltip.tsx`](../src/components/ui/HoverTooltip.tsx)

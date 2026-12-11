@@ -22,8 +22,7 @@ Guias digitais do Terço costumam ser listas estáticas de texto onde é fácil 
   - Rebites metálicos ("bailarinas" de latão) com reflexos offline via `<Environment>` + `<Lightformer>`.
 - **Animações 3D e 2D com GSAP (`useGSAP`)**:
   - Transição suave de câmera e holofote acompanhando a peça ativa (Cruz → Pendente → Entremeio → 5 Dezenas → Salve Rainha).
-  - Elevação dramática em `Z` (`back.out`) da peça atual, descolando sua sombra sobre o diorama de fundo enquanto um halo duplo de papel recortado desabrocha atrás dela.
-  - Cadência alternável entre **Stop-Motion (~11 fps)** nas micro-oscilações artesanais e **Fluido (60 fps)**.
+  - Elevação dramática em `Z` (`back.out`) da peça atual, descolando sua sombra sobre o diorama de fundo enquanto um halo duplo de papel recortado desabrocha atrás dela, com micro-oscilações fluidas (60 fps).
 - **Liturgia Completa e Contextualizada**:
   - Seleção automática dos **Mistérios do dia da semana** (Gozosos, Luminosos, Dolorosos ou Gloriosos), com opção de troca manual a qualquer momento.
   - Navegação livre: avance sequencialmente, clique diretamente em qualquer conta/cruz/entremeio em 3D ou use a tira interativa das 10 contas da dezena atual.
@@ -76,8 +75,7 @@ npm run preview
 | **Voltar etapa** | Botão `← Anterior` | `←` |
 | **Saltar para uma peça** | Clique / Toque direto na conta, Cruz ou Entremeio 3D | — |
 | **Saltar dentro da dezena** | Clique / Toque nas 10 mini-contas do cartão de oração | — |
-| **Alternar Câmera (Foco / Geral)** | Chip `Foco` / `Terço Inteiro` | `V` |
-| **Alternar Stop-Motion / Fluido** | Chip `Stop-Motion` / `Fluido` | `M` |
+| **Alternar Câmera (Foco / Geral)** | Opção `Enquadramento` (`Foco` / `Terço Inteiro`) | `V` |
 | **Mostrar / Ocultar cartão** | Chip `Ocultar Oração` / `Mostrar Oração` | `H` |
 | **Zoom da câmera** | Roda do mouse (*scroll*) ou gesto de pinça (*pinch*) com 2 dedos | — |
 | **Paralaxe do diorama** | Mover cursor sobre o cenário | — |
@@ -140,13 +138,13 @@ function handleMeshClick(e: ThreeEvent<MouseEvent>, pieceId: string) {
 | [`capacitor.config.ts`](./capacitor.config.ts) | Define `appId` (`com.santo.terco.cutout`), `appName` (`Terço de Papel`), `webDir` (`dist`) e `backgroundColor` (`#152336`). |
 | [`tailwind.config.js`](./tailwind.config.js) | Tokens de cor da paleta artesanal (`paper`, `ink`, `navy`, `ochre`, `terracotta`, `sage`, `brass`), fontes (`Cormorant Garamond` e `Nunito`) e sombras `cutout`. |
 | [`vite.config.ts`](./vite.config.ts) | Configuração de build Vite + plugin React. |
-| `localStorage['terco-de-papel-state-v2']` | Armazena JSON com `{ currentMystery, currentBeadIndex, isCompleted, cameraMode, stopMotion }`. |
+| `localStorage['terco-de-papel-state-v2']` | Armazena JSON com `{ currentMystery, currentBeadIndex, isCompleted, cameraMode, soundEnabled }`. |
 
 ---
 
 ## Solução de Problemas (Troubleshooting)
 
-- **O som não toca ao carregar a página**: Por política de *autoplay* dos navegadores modernos, o `AudioContext` inicia suspenso e o som vem `Off` por padrão. Ao clicar no chip `Som: Off` (alterando para `Som: On`), o contexto de áudio é desbloqueado imediatamente com um gesto do usuário.
+- **O som não toca ao carregar a página sem interação**: Por política de *autoplay* dos navegadores modernos, o `AudioContext` é iniciado/retomado automaticamente no primeiro gesto do usuário (como avançar ou clicar em uma conta). O som vem **ligado por padrão** e pode ser desativado a qualquer momento no menu `Opções`.
 - **A vibração não ocorre no iPhone via Safari Web**: O iOS Safari não implementa `navigator.vibrate`. Quando empacotado via **Capacitor iOS**, o utilitário [`triggerBeadHaptic`](./src/utils/haptics.ts) detecta `Capacitor.isNativePlatform()` automaticamente e aciona o *Taptic Engine* nativo via `@capacitor/haptics`.
 - **Queda de FPS em celulares antigos**: O `<Canvas>` limita automaticamente a densidade de pixels a `dpr={[1, 2]}` e reutiliza texturas PBR cacheadas via singleton em [`paperTextures.ts`](./src/lib/paperTextures.ts). Caso necessário para GPUs muito restritas, reduza a resolução do mapa de sombra em [`RosaryScene.tsx`](./src/components/canvas/RosaryScene.tsx) de `2048` para `1024`.
 

@@ -35,7 +35,7 @@ interface PersistedRosaryState {
   currentBeadIndex: number;
   isCompleted: boolean;
   cameraMode: CameraMode;
-  stopMotion: boolean;
+  soundEnabled: boolean;
 }
 
 function loadPersistedState(): Partial<PersistedRosaryState> {
@@ -74,8 +74,6 @@ export interface RosaryStoreState {
   steps: PrayerStep[];
   /** Modo atual da câmera 3D (`'focus'` ou `'overview'`). */
   cameraMode: CameraMode;
-  /** Quando `true`, quantiza as micro-animações 3D em `~11 fps` (estilo Stop-Motion artesanal). */
-  stopMotion: boolean;
   /** Indica se o sintetizador de áudio de papel está habilitado. */
   soundEnabled: boolean;
   /** Indica se o painel inferior da oração está recolhido. */
@@ -98,8 +96,6 @@ export interface RosaryStoreState {
   goToPiece: (pieceId: string) => void;
   /** Alterna a câmera entre foco na conta ativa e visão panorâmica do terço inteiro. */
   toggleCameraMode: () => void;
-  /** Alterna a cadência das animações entre Stop-Motion (`11 fps`) e Fluido (`60 fps`). */
-  toggleStopMotion: () => void;
   /** Ativa ou desativa o som procedural de papel e notas acústicas. */
   toggleSound: () => void;
   /** Mostra ou recolhe o cartão 2D com o texto da oração. */
@@ -138,13 +134,12 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
   isCompleted: Boolean(persisted.isCompleted && initialIndex === initialSteps.length - 1),
   steps: initialSteps,
   cameraMode: persisted.cameraMode === 'overview' ? 'overview' : 'focus',
-  stopMotion: persisted.stopMotion ?? true,
-  soundEnabled: false,
+  soundEnabled: persisted.soundEnabled ?? true,
   isCardCollapsed: false,
   hoveredPiece: null,
 
   nextBead: () => {
-    const { currentBeadIndex, steps, isCompleted, currentMystery, cameraMode, stopMotion } = get();
+    const { currentBeadIndex, steps, isCompleted, currentMystery, cameraMode, soundEnabled } = get();
     const lastIdx = steps.length - 1;
 
     if (currentBeadIndex < lastIdx) {
@@ -154,7 +149,7 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
         currentBeadIndex: nextIndex,
         isCompleted: false,
         cameraMode,
-        stopMotion
+        soundEnabled
       });
       set({ currentBeadIndex: nextIndex, isCompleted: false });
       return;
@@ -168,7 +163,7 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
         currentBeadIndex: lastIdx,
         isCompleted: true,
         cameraMode,
-        stopMotion
+        soundEnabled
       });
       set({ isCompleted: true });
     } else {
@@ -177,21 +172,21 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
         currentBeadIndex: 0,
         isCompleted: false,
         cameraMode,
-        stopMotion
+        soundEnabled
       });
       set({ currentBeadIndex: 0, isCompleted: false });
     }
   },
 
   prevBead: () => {
-    const { currentBeadIndex, isCompleted, currentMystery, cameraMode, stopMotion } = get();
+    const { currentBeadIndex, isCompleted, currentMystery, cameraMode, soundEnabled } = get();
     if (isCompleted) {
       savePersistedState({
         currentMystery,
         currentBeadIndex,
         isCompleted: false,
         cameraMode,
-        stopMotion
+        soundEnabled
       });
       set({ isCompleted: false });
       return;
@@ -204,7 +199,7 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
         currentBeadIndex: prevIndex,
         isCompleted: false,
         cameraMode,
-        stopMotion
+        soundEnabled
       });
       set({ currentBeadIndex: prevIndex, isCompleted: false });
     }
@@ -212,7 +207,7 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
 
   selectMystery: (mystery: MysteryKey) => {
     if (!(mystery in MYSTERIES)) return;
-    const { currentBeadIndex, isCompleted, cameraMode, stopMotion } = get();
+    const { currentBeadIndex, isCompleted, cameraMode, soundEnabled } = get();
     const nextSteps = buildPrayerSteps(mystery);
     const clampedIndex = Math.max(0, Math.min(nextSteps.length - 1, currentBeadIndex));
 
@@ -221,7 +216,7 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
       currentBeadIndex: clampedIndex,
       isCompleted,
       cameraMode,
-      stopMotion
+      soundEnabled
     });
     set({
       currentMystery: mystery,
@@ -231,26 +226,26 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
   },
 
   resetRosary: () => {
-    const { currentMystery, cameraMode, stopMotion } = get();
+    const { currentMystery, cameraMode, soundEnabled } = get();
     savePersistedState({
       currentMystery,
       currentBeadIndex: 0,
       isCompleted: false,
       cameraMode,
-      stopMotion
+      soundEnabled
     });
     set({ currentBeadIndex: 0, isCompleted: false });
   },
 
   goToBead: (index: number) => {
-    const { steps, currentMystery, cameraMode, stopMotion } = get();
+    const { steps, currentMystery, cameraMode, soundEnabled } = get();
     const target = Math.max(0, Math.min(steps.length - 1, index));
     savePersistedState({
       currentMystery,
       currentBeadIndex: target,
       isCompleted: false,
       cameraMode,
-      stopMotion
+      soundEnabled
     });
     set({ currentBeadIndex: target, isCompleted: false });
   },
@@ -276,33 +271,29 @@ export const useRosaryStore = create<RosaryStoreState>((set, get) => ({
   },
 
   toggleCameraMode: () => {
-    const { cameraMode, currentMystery, currentBeadIndex, isCompleted, stopMotion } = get();
+    const { cameraMode, currentMystery, currentBeadIndex, isCompleted, soundEnabled } = get();
     const nextMode: CameraMode = cameraMode === 'focus' ? 'overview' : 'focus';
     savePersistedState({
       currentMystery,
       currentBeadIndex,
       isCompleted,
       cameraMode: nextMode,
-      stopMotion
+      soundEnabled
     });
     set({ cameraMode: nextMode });
   },
 
-  toggleStopMotion: () => {
-    const { stopMotion, currentMystery, currentBeadIndex, isCompleted, cameraMode } = get();
-    const next = !stopMotion;
+  toggleSound: () => {
+    const { soundEnabled, currentMystery, currentBeadIndex, isCompleted, cameraMode } = get();
+    const next = !soundEnabled;
     savePersistedState({
       currentMystery,
       currentBeadIndex,
       isCompleted,
       cameraMode,
-      stopMotion: next
+      soundEnabled: next
     });
-    set({ stopMotion: next });
-  },
-
-  toggleSound: () => {
-    set((s) => ({ soundEnabled: !s.soundEnabled }));
+    set({ soundEnabled: next });
   },
 
   toggleCard: () => {

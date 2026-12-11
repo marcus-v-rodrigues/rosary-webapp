@@ -67,9 +67,9 @@ const CameraAndLightRig: React.FC = () => {
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
       const mode = useRosaryStore.getState().cameraMode;
-      const delta = Math.sign(e.deltaY) * 0.55;
-      const minOffset = mode === 'focus' ? -1.4 : -6.0;
-      const maxOffset = mode === 'focus' ? 5.0 : 5.5;
+      const delta = Math.sign(e.deltaY) * 0.65;
+      const minOffset = mode === 'focus' ? -7.0 : -24.0;
+      const maxOffset = mode === 'focus' ? 14.0 : 16.0;
       userZoomOffset.current = Math.max(
         minOffset,
         Math.min(maxOffset, userZoomOffset.current + delta)
@@ -89,12 +89,12 @@ const CameraAndLightRig: React.FC = () => {
         const dx = e.touches[0].clientX - e.touches[1].clientX;
         const dy = e.touches[0].clientY - e.touches[1].clientY;
         const dist = Math.hypot(dx, dy);
-        const delta = (lastPinchDist - dist) * 0.03;
+        const delta = (lastPinchDist - dist) * 0.04;
         lastPinchDist = dist;
 
         const mode = useRosaryStore.getState().cameraMode;
-        const minOffset = mode === 'focus' ? -1.4 : -6.0;
-        const maxOffset = mode === 'focus' ? 5.0 : 5.5;
+        const minOffset = mode === 'focus' ? -7.0 : -24.0;
+        const maxOffset = mode === 'focus' ? 14.0 : 16.0;
         userZoomOffset.current = Math.max(
           minOffset,
           Math.min(maxOffset, userZoomOffset.current + delta)
@@ -126,6 +126,7 @@ const CameraAndLightRig: React.FC = () => {
     () => {
       const isDesktop = size.width > 768;
       const aspect = size.width / Math.max(1, size.height);
+      const tanHalfFov = Math.tan(THREE.MathUtils.degToRad(20)); // fov = 40°
       const yCrossOffset = activePiece.kind === 'cross' ? CROSS_CENTER_Y : 0;
 
       // Holofote quente acompanha sempre a peça ativa
@@ -139,36 +140,86 @@ const CameraAndLightRig: React.FC = () => {
       });
 
       if (cameraMode === 'focus') {
-        const desktopShiftX = isDesktop && !isCardCollapsed ? 0.58 : 0;
-        const mobileShiftY = !isDesktop && !isCardCollapsed ? -0.68 : 0;
-        const portraitZoomBoost = aspect < 0.75 ? 1.15 : 0;
+        const targetZ = 0.55;
 
-        gsap.to(rig.current, {
-          targetX: activePiece.x + desktopShiftX,
-          targetY: activePiece.y + activePiece.focusOffsetY + mobileShiftY,
-          targetZ: 0.55,
-          baseDist: activePiece.focusZoom + portraitZoomBoost,
-          duration: 0.92,
-          ease: 'power3.out'
-        });
+        if (isDesktop) {
+          const desktopShiftX = !isCardCollapsed ? 0.58 : 0;
+          gsap.to(rig.current, {
+            targetX: activePiece.x + desktopShiftX,
+            targetY: activePiece.y + activePiece.focusOffsetY,
+            targetZ,
+            baseDist: activePiece.focusZoom,
+            duration: 0.92,
+            ease: 'power3.out'
+          });
+        } else {
+          // Mobile: o cartão ocupa ~50-55% inferiores da tela. Afastamos a câmera para
+          // exibir um trecho amplo do terço (dezena/pendente) centralizado na metade superior livre.
+          const pieceScale = activePiece.focusZoom / 4.2;
+          const availHeightFrac = isCardCollapsed ? 0.78 : 0.35;
+          const screenOffsetFrac = isCardCollapsed ? -0.03 : 0.205;
+
+          const focusSpanX = (isCardCollapsed ? 5.0 : 5.5) * pieceScale;
+          const focusSpanY = (isCardCollapsed ? 5.6 : 4.3) * pieceScale;
+
+          const distForWidth = focusSpanX / (2 * tanHalfFov * aspect);
+          const distForHeight = focusSpanY / (2 * tanHalfFov * availHeightFrac);
+          const dist = Math.max(distForWidth, distForHeight);
+          const visibleHeight = 2 * dist * tanHalfFov;
+
+          // Puxa levemente o eixo X rumo ao centro do terço para aproveitar melhor a largura da tela
+          const mobileTargetX = activePiece.x * 0.7;
+          const mobileTargetY =
+            activePiece.y + activePiece.focusOffsetY - screenOffsetFrac * visibleHeight;
+
+          gsap.to(rig.current, {
+            targetX: mobileTargetX,
+            targetY: mobileTargetY,
+            targetZ,
+            baseDist: dist + targetZ,
+            duration: 0.92,
+            ease: 'power3.out'
+          });
+        }
       } else {
-        // Visão geral responsiva: garante que toda a altura do terço caiba no celular em retrato
-        let baseDist = 19.6;
-        if (aspect < 0.65) baseDist = 27.5;
-        else if (aspect < 0.9) baseDist = 24.5;
-        else if (aspect < 1.2) baseDist = 22.0;
+        const targetZ = 0.35;
 
-        const desktopShiftX = isDesktop && !isCardCollapsed ? 1.15 : 0;
-        const mobileShiftY = !isDesktop && !isCardCollapsed ? -1.15 : -0.5;
+        if (isDesktop) {
+          const baseDist = aspect < 1.2 ? 22.0 : 19.6;
+          const desktopShiftX = !isCardCollapsed ? 1.15 : 0;
 
-        gsap.to(rig.current, {
-          targetX: desktopShiftX,
-          targetY: mobileShiftY,
-          targetZ: 0.35,
-          baseDist,
-          duration: 1.05,
-          ease: 'power3.inOut'
-        });
+          gsap.to(rig.current, {
+            targetX: desktopShiftX,
+            targetY: -0.5,
+            targetZ,
+            baseDist,
+            duration: 1.05,
+            ease: 'power3.inOut'
+          });
+        } else {
+          // Mobile ("Terço Inteiro"): enquadra desde a ponta inferior da Cruz (y ≈ -7.45)
+          // até o topo da coroa (y ≈ +6.15) inteiramente dentro da janela livre acima do cartão.
+          const rosaryCenterY = -0.65;
+          const rosarySpanX = 10.8;
+          const rosarySpanY = 15.4;
+
+          const availHeightFrac = isCardCollapsed ? 0.78 : 0.35;
+          const screenOffsetFrac = isCardCollapsed ? -0.04 : 0.21;
+
+          const distForWidth = rosarySpanX / (2 * tanHalfFov * aspect);
+          const distForHeight = rosarySpanY / (2 * tanHalfFov * availHeightFrac);
+          const dist = Math.max(distForWidth, distForHeight);
+          const visibleHeight = 2 * dist * tanHalfFov;
+
+          gsap.to(rig.current, {
+            targetX: 0,
+            targetY: rosaryCenterY - screenOffsetFrac * visibleHeight,
+            targetZ,
+            baseDist: dist + targetZ,
+            duration: 1.05,
+            ease: 'power3.inOut'
+          });
+        }
       }
     },
     {
@@ -238,7 +289,7 @@ export const RosaryScene: React.FC = () => {
       <Canvas
         shadows="soft"
         dpr={[1, 2]}
-        camera={{ fov: 40, near: 0.1, far: 80, position: [0.4, -5.8, 7.5] }}
+        camera={{ fov: 40, near: 0.1, far: 120, position: [0.4, -5.8, 7.5] }}
         gl={{
           antialias: true,
           powerPreference: 'high-performance',
