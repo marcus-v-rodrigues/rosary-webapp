@@ -41,7 +41,7 @@ Guias digitais do Terço costumam ser listas estáticas de texto onde é fácil 
 - **Node.js** `>= 18.18` (recomendado LTS 20+ ou superior)
 - **npm** `>= 9.0`
 - Navegador com suporte a **WebGL 2**
-- *(Opcional, apenas para build mobile nativo)*: **Android Studio** (SDK 34+) e/ou **Xcode 15+** (macOS)
+- *(Opcional, apenas para build mobile nativo)*: **JDK 21** + **Android SDK 35** / **Android Studio** (Android) e/ou **Xcode 15+** (iOS no macOS)
 
 ### Instalação
 
@@ -64,6 +64,25 @@ npm run build
 # Serve localmente o bundle de produção para validação
 npm run preview
 ```
+
+### Gerando o APK (Android)
+
+O projeto já possui a pasta nativa [`android/`](./android/) configurada com Capacitor 7 (**JDK 21** e **Android SDK 35**). Para gerar o APK instalável pelo terminal:
+
+```bash
+# 1. Gere o bundle Web atualizado e sincronize com o projeto Android
+npm run build
+npm run cap:sync
+
+# 2. Compile o APK de Debug via Gradle Wrapper (use gradlew.bat no Windows)
+cd android
+./gradlew assembleDebug
+```
+
+O arquivo instalável será gerado em:
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
+> Para instalar direto em um celular conectado via USB (`adb install -r android/app/build/outputs/apk/debug/app-debug.apk`) ou gerar um **APK de Release assinado** (via CLI ou Android Studio), consulte o passo a passo completo em **[`docs/MOBILE_AND_CONTRIBUTING.md`](./docs/MOBILE_AND_CONTRIBUTING.md#22-como-gerar-o-apk-android)**.
 
 ---
 

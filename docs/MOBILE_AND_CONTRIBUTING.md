@@ -23,44 +23,130 @@ Este guia cobre a preparação do ambiente de desenvolvimento, o fluxo completo 
 
 ## 2. Empacotamento Mobile Nativo com Capacitor
 
-O projeto já inclui [`capacitor.config.ts`](../capacitor.config.ts) pré-configurado e os plugins nativos `@capacitor/haptics` e `@capacitor-community/keep-awake`.
+O projeto já inclui [`capacitor.config.ts`](../capacitor.config.ts), a plataforma Android inicializada em [`android/`](../android/) e os plugins nativos `@capacitor/haptics` e `@capacitor-community/keep-awake`.
 
-### 2.1. Adicionando as Plataformas Android e iOS
+### 2.1. Pré-requisitos para Build Android
 
-Instale os pacotes de plataforma correspondentes ao alvo desejado:
+- **Java JDK 21** (`JavaVersion.VERSION_21` exigido pelo Capacitor 7 — verifique com `java -version`).
+- **Android SDK** com **API 35** (`compileSdkVersion = 35`, `minSdkVersion = 23`), **Android SDK Build-Tools 35+** e variável de ambiente `ANDROID_HOME` configurada (ou caminho `sdk.dir=...` definido em `android/local.properties`).
+- *(Opcional)* **Android Studio Ladybug (2024.2+)** ou superior — já inclui o JDK 21 embutido (`jbr`) e gerencia o Android SDK automaticamente.
 
-```bash
-npm install @capacitor/android @capacitor/ios
-```
+> [!NOTE]
+> A pasta `android/` já faz parte do repositório. Você **não** precisa rodar `npx cap add android` (use apenas se quiser recriar o projeto Android do zero ou `npm install @capacitor/ios && npx cap add ios` para adicionar iOS em um Mac).
 
-Gere o primeiro build de produção Web (`dist/`) e inicialize os projetos nativos:
-
-```bash
-npm run build
-npx cap add android
-npx cap add ios
-```
-
-Sempre que alterar código em `src/`, compile e sincronize com os projetos nativos:
+Sempre que alterar código em `src/`, gere o bundle Web e sincronize os assets e plugins com o projeto nativo:
 
 ```bash
 npm run build
 npm run cap:sync
 ```
 
-### 2.2. Configurações Recomendadas no Android
+---
 
-1. Abra o projeto nativo no Android Studio:
+### 2.2. Como Gerar o APK (Android)
+
+#### Opção A: Gerar APK de Debug via Terminal (mais rápido para testar no celular)
+
+O APK de *debug* já vem assinado automaticamente com a chave de depuração do Android SDK e pode ser instalado diretamente em qualquer celular Android:
+
+```bash
+# 1. Na raiz do projeto, compile o app Web e sincronize com o Android
+npm run build
+npm run cap:sync
+
+# 2. Entre na pasta android e execute o Gradle Wrapper
+cd android
+./gradlew assembleDebug
+```
+
+*(No Windows PowerShell/CMD, substitua `./gradlew` por `.\gradlew.bat`.)*
+
+- **Local do APK gerado**:
+  ```text
+  android/app/build/outputs/apk/debug/app-debug.apk
+  ```
+- **Instalar via USB com `adb`** (com *Depuração USB* ativada no aparelho):
+  ```bash
+  adb install -r app/build/outputs/apk/debug/app-debug.apk
+  ```
+
+  Ou envie o arquivo `app-debug.apk` para o celular e abra-o pelo gerenciador de arquivos (permitindo a instalação de fontes desconhecidas quando solicitado).
+
+---
+
+#### Opção B: Gerar APK de Release Assinado (para distribuição)
+
+Um APK de *release* (`assembleRelease`) precisa ser assinado com uma chave própria (*keystore*) para que o Android permita sua instalação.
+
+##### Via Android Studio (Interface Gráfica)
+
+1. Sincronize e abra o projeto no Android Studio:
    ```bash
+   npm run build
+   npm run cap:sync
    npx cap open android
    ```
-2. **Permissão de Vibração**: O plugin `@capacitor/haptics` já declara a permissão `VIBRATE` em seu manifesto, mas verifique se `android/app/src/main/AndroidManifest.xml` contém:
+2. Aguarde a conclusão do *Gradle Sync*.
+3. No menu superior, acesse **Build → Generate Signed Bundle / APK...**.
+4. Selecione **APK** e clique em **Next**.
+5. Clique em **Create new...** (para criar sua `.jks` na primeira vez) ou **Choose existing...** para selecionar uma keystore já existente, preencha senhas e *alias*, e avance (**Next**).
+6. Selecione a variante **release** e clique em **Create**.
+7. O APK assinado final estará em:
+   ```text
+   android/app/release/app-release.apk
+   ```
+
+   *(Para gerar apenas o APK de debug pelo Android Studio, use **Build → Build Bundle(s) / APK(s) → Build APK(s)**.)*
+
+##### Via Terminal (Linha de Comando)
+
+1. **Crie uma keystore** (necessário apenas uma única vez; guarde o arquivo `.jks` e a senha em local seguro e fora do Git):
+   ```bash
+   keytool -genkeypair -v \
+     -keystore terco-release-key.jks \
+     -keyalg RSA \
+     -keysize 2048 \
+     -validity 10000 \
+     -alias terco
+   ```
+2. **Compile o APK de release**:
+   ```bash
+   npm run build
+   npm run cap:sync
+   cd android
+   ./gradlew assembleRelease
+   ```
+
+   Isso gera o pacote não assinado em `android/app/build/outputs/apk/release/app-release-unsigned.apk`.
+3. **Alinhe e assine o APK** usando as ferramentas do `ANDROID_HOME/build-tools/<versão>/`:
+   ```bash
+   # Alinhamento de bytes (zipalign)
+   $ANDROID_HOME/build-tools/35.0.0/zipalign -v -p 4 \
+     app/build/outputs/apk/release/app-release-unsigned.apk \
+     app/build/outputs/apk/release/app-release-aligned.apk
+
+   # Assinatura criptográfica v2/v3 (apksigner)
+   $ANDROID_HOME/build-tools/35.0.0/apksigner sign \
+     --ks ../terco-release-key.jks \
+     --ks-key-alias terco \
+     --out app/build/outputs/apk/release/terco-de-papel.apk \
+     app/build/outputs/apk/release/app-release-aligned.apk
+   ```
+
+   O arquivo final pronto para distribuição será `android/app/build/outputs/apk/release/terco-de-papel.apk`.
+
+---
+
+### 2.3. Verificações Nativas no Android
+
+1. **Permissão de Vibração**: O plugin `@capacitor/haptics` já declara a permissão `VIBRATE` em seu manifesto, mas caso customize o manifesto verifique se `android/app/src/main/AndroidManifest.xml` mantém:
    ```xml
    <uses-permission android:name="android.permission.VIBRATE" />
    ```
-3. **Aceleração de Hardware WebView**: Certifique-se de que `android:hardwareAccelerated="true"` está ativo na tag `<application>` (padrão do template Capacitor), garantindo 60 fps na renderização Three.js.
+2. **Aceleração de Hardware WebView**: Mantenha `android:hardwareAccelerated="true"` ativo na tag `<application>` (padrão do projeto Capacitor), garantindo 60 fps na renderização Three.js.
+3. **Erro de versão do Java (`Unsupported class file major version` ou `invalid source release: 21`)**: Se o seu terminal estiver apontando para Java 17 ou inferior, aponte `JAVA_HOME` para o JDK 21 (por exemplo, o JBR do próprio Android Studio: `export JAVA_HOME="/caminho/para/android-studio/jbr"` no Linux).
 
-### 2.3. Configurações Recomendadas no iOS
+### 2.4. Configurações Recomendadas no iOS
 
 1. Em um Mac com Xcode instalado, abra o workspace iOS:
    ```bash
